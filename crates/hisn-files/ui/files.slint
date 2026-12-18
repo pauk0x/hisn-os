@@ -1,0 +1,52 @@
+import { VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component FilesWindow inherits Window {
+    title: "Hisn Files";
+    width: 1050px;
+    height: 680px;
+    background: #101122;
+    in-out property <string> current-path: "/home/user";
+    in-out property <string> status: "12 items  ·  84.2 GB free";
+
+    Rectangle { background: @linear-gradient(135deg, #24204a, #101122); }
+    Rectangle { x: 0px; y: 0px; width: parent.width; height: 54px; background: #1e1e2edb; border-color: #a29bfe44; border-width: 1px;
+        HorizontalBox { padding: 12px; spacing: 12px;
+            Image { source: @image-url("logo.svg"); width: 30px; height: 30px; }
+            Text { text: "Hisn Files"; color: #f8f9fa; font-size: 18px; vertical-alignment: center; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "＋   ⟳   ⋮"; color: #a29bfe; font-size: 22px; vertical-alignment: center; }
+        }
+    }
+    Rectangle { x: 18px; y: 72px; width: 190px; height: parent.height - 120px; background: #1e1e2ebb; border-radius: 14px; border-width: 1px; border-color: #a29bfe33;
+        VerticalBox { padding: 16px; spacing: 8px;
+            Text { text: "QUICK ACCESS"; color: #a29bfe99; font-size: 11px; }
+            Text { text: "⌂  Home"; color: #ffffff; font-size: 14px; }
+            Text { text: "▣  Desktop"; color: #dcd6f7; font-size: 14px; }
+            Text { text: "↓  Downloads"; color: #dcd6f7; font-size: 14px; }
+            Text { text: "▤  Documents"; color: #dcd6f7; font-size: 14px; }
+            Text { text: "▧  Pictures"; color: #dcd6f7; font-size: 14px; }
+            Text { text: "♫  Music"; color: #dcd6f7; font-size: 14px; }
+            Rectangle { vertical-stretch: 1; }
+            Text { text: "♜  Trash"; color: #dcd6f7; font-size: 14px; }
+        }
+    }
+    Rectangle { x: 226px; y: 72px; width: parent.width - 244px; height: parent.height - 120px; background: #1e1e2eaa; border-radius: 14px; border-width: 1px; border-color: #a29bfe33;
+        VerticalBox { padding: 18px; spacing: 14px;
+            Text { text: "Home  /  " + current-path; color: #dcd6f7; font-size: 14px; }
+            HorizontalBox { spacing: 18px;
+                Text { text: "Home"; color: #ffffff; font-size: 13px; }
+                Text { text: "Desktop"; color: #a29bfe; font-size: 13px; }
+                Text { text: "Downloads"; color: #a29bfe; font-size: 13px; }
+            }
+            Rectangle { height: 1px; background: #a29bfe44; }
+            HorizontalBox { spacing: 24px;
+                Text { text: "▰\nDocuments"; color: #a29bfe; font-size: 16px; horizontal-alignment: center; }
+                Text { text: "▰\nPictures"; color: #8175ee; font-size: 16px; horizontal-alignment: center; }
+                Text { text: "▰\nProjects"; color: #6c5ce7; font-size: 16px; horizontal-alignment: center; }
+                Text { text: "▰\nGames"; color: #a29bfe; font-size: 16px; horizontal-alignment: center; }
+            }
+            Rectangle { vertical-stretch: 1; }
+            Text { text: status; color: #f8f9fa99; font-size: 12px; }
+        }
+    }
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Hisn OS
+Description=Hisn OS branded boot screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/hisn
+ScriptFile=/usr/share/plymouth/themes/hisn/hisn.script

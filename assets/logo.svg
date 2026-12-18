@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Hisn OS isometric cube logo</title><desc id="desc">Purple isometric cube with H and W marks on a soft purple gradient.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DCD6F7"/><stop offset="1" stop-color="#7B68EE"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#8175EE"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8175EE"/><stop offset="1" stop-color="#A29BFE"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g filter="url(#shadow)" stroke="#5E52CA" stroke-width="3" stroke-linejoin="round">
+    <path d="M256 83 416 174 256 266 96 174Z" fill="#F8F9FA"/>
+    <path d="M96 174 256 266 256 449 96 357Z" fill="url(#left)"/>
+    <path d="M416 174 256 266 256 449 416 357Z" fill="url(#right)"/>
+  </g>
+  <g fill="none" stroke="#6C5CE7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M145 224v92l42 24v-50l42 24v-92l-42-24v50z"/>
+    <path d="M303 276v92m39-114v92m39-114v92"/>
+    <path d="M145 224 187 248 229 224M303 276l39-22 39-22" opacity=".55"/>
+  </g>
+  <g fill="#7B68EE" opacity=".9"><path d="M188 126 214 141 240 126 214 111Z"/><path d="M272 126 298 141 324 126 298 111Z"/><path d="M230 150 256 165 282 150 256 135Z"/></g>
+</svg>

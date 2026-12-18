@@ -1,0 +1,36 @@
+import { VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component StoreWindow inherits Window {
+    title: "Hisn Store";
+    width: 1000px;
+    height: 680px;
+    background: #101122;
+    callback install(string);
+
+    Rectangle { background: @linear-gradient(135deg, #302b65, #101122); }
+    Rectangle { x: 0px; y: 0px; width: parent.width; height: 64px; background: #1e1e2edb;
+        HorizontalBox { padding: 14px; spacing: 12px;
+            Image { source: @image-url("logo.svg"); width: 36px; height: 36px; }
+            Text { text: "Hisn Store"; color: #f8f9fa; font-size: 20px; vertical-alignment: center; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "Search applications...     ◌"; color: #f8f9fa88; font-size: 13px; vertical-alignment: center; }
+        }
+    }
+    Text { x: 34px; y: 94px; text: "Featured applications"; color: #ffffff; font-size: 24px; }
+    HorizontalBox { x: 34px; y: 142px; width: parent.width - 68px; height: 190px; spacing: 18px;
+        for app in [ { name: "Steam", id: "com.valvesoftware.Steam", glyph: "◈" }, { name: "Lutris", id: "net.lutris.Lutris", glyph: "◉" }, { name: "Discord", id: "com.discordapp.Discord", glyph: "☁" }, { name: "Firefox", id: "org.mozilla.firefox", glyph: "◍" } ] : Rectangle {
+            width: 210px; background: #1e1e2ec7; border-radius: 16px; border-width: 1px; border-color: #a29bfe44;
+            VerticalBox { padding: 16px; spacing: 8px;
+                Text { text: app.glyph; color: #a29bfe; font-size: 42px; horizontal-alignment: center; }
+                Text { text: app.name; color: #f8f9fa; font-size: 17px; horizontal-alignment: center; }
+                Text { text: "Flatpak"; color: #f8f9fa88; font-size: 11px; horizontal-alignment: center; }
+                Rectangle { height: 30px; background: #6c5ce7; border-radius: 9px; TouchArea { clicked => { root.install(app.id); } }
+                    Text { text: "Install"; color: #ffffff; font-size: 13px; horizontal-alignment: center; vertical-alignment: center; }
+                }
+            }
+        }
+    }
+    Text { x: 34px; y: 380px; text: "Gaming stack"; color: #ffffff; font-size: 21px; }
+    Text { x: 34px; y: 420px; text: "Flatpak applications run in a sandbox and are updated independently."; color: #f8f9faaa; font-size: 14px; }
+    Text { x: 34px; y: 458px; text: "Wine, Proton and DXVK are managed by Hisn Runner."; color: #f8f9faaa; font-size: 14px; }
+}
