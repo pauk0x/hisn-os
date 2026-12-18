@@ -80,31 +80,64 @@ install -m 0644 "$ROOT/packaging/plymouth/hisn.plymouth" "$ROOTFS/usr/share/plym
 install -m 0644 "$ROOT/packaging/plymouth/hisn.script" "$ROOTFS/usr/share/plymouth/themes/hisn/hisn.script"
 install -m 0644 "$ROOT/assets/logo.svg" "$ROOTFS/usr/share/plymouth/themes/hisn/logo.svg"
 
-# Configure a live desktop session with automatic login and Hisn Shell startup.
+# Configure a live desktop session with automatic login and Hisn shell startup.
 mkdir -p "$ROOTFS/etc/labwc"
-cat > "$ROOTFS/etc/default/locale" <<'EOF'
+cat > "$ROOTFS/etc/profile" <<'EOF'
 LANG=C.UTF-8
 LC_ALL=C.UTF-8
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  export WLR_NO_HARDWARE_CURSORS=1
+  export XDG_RUNTIME_DIR="/tmp/runtime-$USER"
+  mkdir -p "$XDG_RUNTIME_DIR"
+  chmod 0700 "$XDG_RUNTIME_DIR"
+  exec labwc
+fi
 EOF
+
 cat > "$ROOTFS/etc/labwc/autostart" <<'EOF'
 #!/bin/sh
 export XDG_CURRENT_DESKTOP=Hisn
-export XDG_SESSION_DESKTOP=hisn
+export XDG_SESSION_DESKTOP=Hisn
 export GDK_BACKEND=wayland,x11
 /usr/bin/hisn-shell &
 EOF
 chmod +x "$ROOTFS/etc/labwc/autostart"
+
 mkdir -p "$ROOTFS/etc/systemd/system/getty@tty1.service.d"
 cat > "$ROOTFS/etc/systemd/system/getty@tty1.service.d/autologin.conf" <<'EOF'
 [Service]
 ExecStart=
 ExecStart=-/sbin/agetty --autologin hisn --noclear %I $TERM
 EOF
+
 chroot "$ROOTFS" useradd -m -s /bin/bash hisn || true
-chroot "$ROOTFS" usermod -aG audio,video,render,plugdev,sudo hisn
+chroot "$ROOTFS" usermod -aG audio,video,render,plugdev,sudo,seat hisn || true
 chroot "$ROOTFS" passwd -d hisn
-chroot "$ROOTFS" systemctl enable NetworkManager || true
-chroot "$ROOTFS" systemctl enable labwc || true
+chroot "$ROOTFS" systemctl enable seatd NetworkManager || true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 chroot "$ROOTFS" apt-get clean
 rm -f "$ROOTFS/usr/bin/qemu-x86_64-static"
 
