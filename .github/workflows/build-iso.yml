@@ -1,10 +1,13 @@
 name: Build Hisn OS ISO
+
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -17,7 +20,7 @@ jobs:
       - name: Build workspace
         run: cargo build --workspace --release
       - name: Build ISO
-        run: run: chmod +x build-hisn-iso.sh && sudo ./build-hisn-iso.sh
+        run: chmod +x build-hisn-iso.sh && sudo ./build-hisn-iso.sh
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
