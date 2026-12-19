@@ -14,13 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y xorriso pkg-config libfontconfig1-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev debootstrap qemu-user-static squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-      - name: Build workspace
-        run: cargo build --workspace --release
+        run: sudo apt-get update && sudo apt-get install -y xorriso debootstrap qemu-user-static squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools
       - name: Build ISO
-        run: chmod +x build-hisn-iso.sh && sudo env "PATH=$PATH" "RUSTUP_HOME=$HOME/.rustup" "CARGO_HOME=$HOME/.cargo" ./build-hisn-iso.sh
+        run: chmod +x build-hisn-iso.sh && sudo ./build-hisn-iso.sh
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
