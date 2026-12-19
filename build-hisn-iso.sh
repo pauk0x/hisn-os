@@ -56,8 +56,8 @@ chroot "$ROOTFS" apt-get install -y --no-install-recommends \
   linux-image-generic initramfs-tools casper systemd-sysv sudo \
   labwc seatd dbus-x11 network-manager plymouth plymouth-themes \
   mesa-vulkan-drivers libgl1-mesa-dri libegl1 libfontconfig1 libfreetype6 \
-  libwayland-client0 libwayland-cursor0 libx11-6 libxkbcommon0 \
-  fonts-dejavu ca-certificates flatpak xz-utils
+  libwayland-client0 libwayland-cursor0 libwayland-egl1 libx11-6 libxkbcommon0 \
+  foot fonts-dejavu ca-certificates flatpak xz-utils
 
 # 4. Install compiled Rust GUI binaries and Hisn assets
 install -d "$ROOTFS/usr/bin" "$ROOTFS/usr/share/hisn" "$ROOTFS/usr/share/plymouth/themes/hisn"
@@ -65,6 +65,7 @@ for bin in hisn-shell hisn-files hisn-runner hisn-store; do
   install -m 0755 "$ROOT/target/x86_64-unknown-linux-gnu/release/$bin" "$ROOTFS/usr/bin/$bin"
 done
 install -m 0644 "$ROOT/assets/logo.svg" "$ROOTFS/usr/share/hisn/logo.svg"
+install -m 0644 "$ROOT/assets/wallpaper.svg" "$ROOTFS/usr/share/hisn/wallpaper.svg"
 install -m 0644 "$ROOT/packaging/plymouth/hisn.plymouth" "$ROOTFS/usr/share/plymouth/themes/hisn/hisn.plymouth"
 install -m 0644 "$ROOT/packaging/plymouth/hisn.script" "$ROOTFS/usr/share/plymouth/themes/hisn/hisn.script"
 install -m 0644 "$ROOT/assets/logo.svg" "$ROOTFS/usr/share/plymouth/themes/hisn/logo.svg"
@@ -75,6 +76,8 @@ cat > "$ROOTFS/etc/profile" <<'EOF'
 LANG=C.UTF-8
 LC_ALL=C.UTF-8
 if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  export LIBGL_ALWAYS_SOFTWARE=1
+  export WLR_RENDERER=pixman
   export WLR_NO_HARDWARE_CURSORS=1
   export WLR_RENDERER_ALLOW_SOFTWARE=1
   export LIBSEAT_BACKEND=seatd
@@ -84,12 +87,14 @@ if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
   exec labwc
 fi
 EOF
-
 cat > "$ROOTFS/etc/labwc/autostart" <<'EOF'
 #!/bin/sh
 export XDG_CURRENT_DESKTOP=Hisn
 export XDG_SESSION_DESKTOP=Hisn
 export GDK_BACKEND=wayland,x11
+export LIBGL_ALWAYS_SOFTWARE=1
+export WLR_RENDERER=pixman
+export WLR_NO_HARDWARE_CURSORS=1
 /usr/bin/hisn-shell &
 EOF
 chmod +x "$ROOTFS/etc/labwc/autostart"

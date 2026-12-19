@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Hisn OS Dark Glassmorphism Wallpaper">
+  <defs>
+    <!-- Deep night navy to calm purple base gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060814"/>
+      <stop offset="45%" stop-color="#0c1026"/>
+      <stop offset="78%" stop-color="#171238"/>
+      <stop offset="100%" stop-color="#0b0d1f"/>
+    </linearGradient>
+
+    <!-- Soft ambient glowing orbs (pure radial gradients for fast pixman/resvg rendering) -->
+    <radialGradient id="glow-purple-tr" cx="76%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.42"/>
+      <stop offset="42%" stop-color="#5b21b6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0c1026" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-indigo-bl" cx="20%" cy="78%" r="46%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#312e81" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060814" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-violet-center" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#6d28d9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0c1026" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-cyan-accent" cx="84%" cy="78%" r="30%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#060814" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Smooth silk wave gradients -->
+    <linearGradient id="wave-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <linearGradient id="wave-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#4c1d95" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#090b1a" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <linearGradient id="ring-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02030a" stop-opacity="0.52"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base deep night canvas -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- Ambient lighting layers -->
+  <rect width="1920" height="1080" fill="url(#glow-purple-tr)"/>
+  <rect width="1920" height="1080" fill="url(#glow-indigo-bl)"/>
+  <rect width="1920" height="1080" fill="url(#glow-violet-center)"/>
+  <rect width="1920" height="1080" fill="url(#glow-cyan-accent)"/>
+
+  <!-- Flowing dark glass curves -->
+  <path d="M-60,760 C320,580 620,900 1040,680 C1420,480 1640,660 1980,500 L1980,1140 L-60,1140 Z"
+        fill="url(#wave-1)"/>
+  <path d="M-60,880 C380,740 720,960 1160,780 C1500,640 1710,770 1980,660 L1980,1140 L-60,1140 Z"
+        fill="url(#wave-2)"/>
+  <path d="M-60,260 C280,400 580,140 980,300 C1380,460 1620,160 1980,290 L1980,-40 L-60,-40 Z"
+        fill="url(#wave-2)" opacity="0.55"/>
+
+  <!-- Subtle architectural horizon arcs -->
+  <ellipse cx="960" cy="540" rx="680" ry="340" fill="none" stroke="url(#ring-stroke)" stroke-width="1.5" transform="rotate(-12 960 540)"/>
+  <ellipse cx="960" cy="540" rx="460" ry="230" fill="none" stroke="url(#ring-stroke)" stroke-width="1" opacity="0.7" transform="rotate(14 960 540)"/>
+
+  <!-- Minimal floating glass facets -->
+  <g opacity="0.10" fill="none" stroke="#c4b5fd" stroke-width="1">
+    <polygon points="260,200 320,235 320,305 260,340 200,305 200,235"/>
+    <polygon points="1640,250 1715,293 1715,380 1640,423 1565,380 1565,293"/>
+    <polygon points="1510,790 1555,816 1555,868 1510,894 1465,868 1465,816"/>
+  </g>
+
+  <!-- Subtle light specks for depth -->
+  <g fill="#e9d5ff">
+    <circle cx="340" cy="190" r="1.4" opacity="0.35"/>
+    <circle cx="520" cy="310" r="1.1" opacity="0.22"/>
+    <circle cx="780" cy="145" r="1.6" opacity="0.28"/>
+    <circle cx="1180" cy="180" r="1.2" opacity="0.3"/>
+    <circle cx="1430" cy="210" r="1.5" opacity="0.35"/>
+    <circle cx="1690" cy="480" r="1.3" opacity="0.25"/>
+    <circle cx="290" cy="640" r="1.5" opacity="0.22"/>
+    <circle cx="1310" cy="620" r="1.1" opacity="0.24"/>
+  </g>
+
+  <!-- Soft outer vignette -->
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

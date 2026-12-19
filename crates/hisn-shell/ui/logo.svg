@@ -1,21 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Hisn OS isometric cube logo</title><desc id="desc">Purple isometric cube with H and W marks on a soft purple gradient.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Hisn OS Logo</title>
+  <desc id="desc">Modern minimalist geometric fortress shield logo in white and glowing purple.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DCD6F7"/><stop offset="1" stop-color="#7B68EE"/></linearGradient>
-    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#8175EE"/></linearGradient>
-    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8175EE"/><stop offset="1" stop-color="#A29BFE"/></linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-opacity=".25"/></filter>
+    <!-- Glowing purple gradient for the outer shield rim -->
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="45%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+
+    <!-- Soft dark-glass shield interior -->
+    <linearGradient id="shield-fill" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0b0d1f" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Subtle inner purple glow -->
+    <radialGradient id="core-glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#4c1d95" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b0d1f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp white to soft lavender gradient for the fortress H-mark -->
+    <linearGradient id="crest-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+
+    <linearGradient id="crest-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+
+    <!-- Outer ambient halo -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#6d28d9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <g filter="url(#shadow)" stroke="#5E52CA" stroke-width="3" stroke-linejoin="round">
-    <path d="M256 83 416 174 256 266 96 174Z" fill="#F8F9FA"/>
-    <path d="M96 174 256 266 256 449 96 357Z" fill="url(#left)"/>
-    <path d="M416 174 256 266 256 449 416 357Z" fill="url(#right)"/>
-  </g>
-  <g fill="none" stroke="#6C5CE7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M145 224v92l42 24v-50l42 24v-92l-42-24v50z"/>
-    <path d="M303 276v92m39-114v92m39-114v92"/>
-    <path d="M145 224 187 248 229 224M303 276l39-22 39-22" opacity=".55"/>
-  </g>
-  <g fill="#7B68EE" opacity=".9"><path d="M188 126 214 141 240 126 214 111Z"/><path d="M272 126 298 141 324 126 298 111Z"/><path d="M230 150 256 165 282 150 256 135Z"/></g>
+
+  <!-- Soft outer glow behind the shield -->
+  <circle cx="256" cy="256" r="240" fill="url(#halo)"/>
+
+  <!-- Geometric outer shield silhouette -->
+  <path d="M256 42 L434 114 L416 300 C406 376 346 438 256 474 C166 438 106 376 96 300 L78 114 Z"
+        fill="url(#shield-fill)"
+        stroke="url(#rim)"
+        stroke-width="14"
+        stroke-linejoin="round"/>
+
+  <!-- Inner glowing glass sheen -->
+  <path d="M256 68 L408 129 L392 294 C384 358 332 411 256 443 C180 411 128 358 120 294 L104 129 Z"
+        fill="url(#core-glow)"
+        stroke="#c4b5fd"
+        stroke-opacity="0.22"
+        stroke-width="3"
+        stroke-linejoin="round"/>
+
+  <!-- Minimalist geometric fortress / "Hisn" battlement crown -->
+  <path d="M174 166 L208 166 L208 192 L239 192 L239 166 L273 166 L273 192 L304 192 L304 166 L338 166 L338 214 L174 214 Z"
+        fill="url(#crest-purple)"/>
+
+  <!-- Clean architectural "H" pillars symbolizing fortress strength -->
+  <path d="M174 214 L214 214 L214 274 L298 274 L298 214 L338 214 L338 354 L298 374 L298 314 L214 314 L214 374 L174 354 Z"
+        fill="url(#crest-white)"/>
+
+  <!-- Subtle glowing keystone diamond inside the arch -->
+  <polygon points="256,230 274,248 256,266 238,248" fill="#a78bfa"/>
 </svg>
