@@ -56,7 +56,7 @@ chroot "$ROOTFS" apt-get install -y --no-install-recommends \
   linux-image-generic initramfs-tools casper systemd-sysv sudo \
   kde-plasma-desktop sddm plasma-nm plasma-pa dolphin konsole firefox \
   plasma-discover plasma-discover-backend-flatpak flatpak vlc ark gwenview \
-  network-manager systemd-resolved calamares calamares-settings-ubuntu \
+  network-manager systemd-resolved calamares \
   dbus-x11 plymouth plymouth-themes \
   mesa-vulkan-drivers libgl1-mesa-dri libegl1 libfontconfig1 libfreetype6 \
   libwayland-client0 libwayland-cursor0 libwayland-egl1 libx11-6 libxkbcommon0 \
