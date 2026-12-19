@@ -21,10 +21,10 @@ else
 fi
 mkdir -p "$ISODIR/casper" "$ISODIR/boot/grub"
 
-# Build all Rust GUI applications for amd64
+# 1. Build all Rust GUI applications for amd64
 cargo build --workspace --release --target x86_64-unknown-linux-gnu --manifest-path "$ROOT/Cargo.toml"
 
-# Create Ubuntu Minimal amd64 root filesystem
+# 2. Create Ubuntu Minimal amd64 root filesystem
 if [[ "$REUSE_ROOTFS" != "1" ]]; then
   debootstrap --arch=amd64 --foreign --variant=minbase "$SUITE" "$ROOTFS" "$MIRROR"
   cp /usr/bin/qemu-x86_64-static "$ROOTFS/usr/bin/"
@@ -43,8 +43,35 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# 3. Configure Ubuntu repositories and install kernel + casper + labwc
 cp /etc/resolv.conf "$ROOTFS/etc/resolv.conf"
-cat > "$ROOTFS/etc/apt/sources.list"  "$ROOTFS/etc/profile" <<'EOF'
+cat > "$ROOTFS/etc/apt/sources.list" <<EOF
+deb $MIRROR $SUITE main universe restricted multiverse
+deb $MIRROR $SUITE-updates main universe restricted multiverse
+deb http://ubuntu.com $SUITE-security main universe restricted multiverse
+EOF
+
+chroot "$ROOTFS" apt-get update
+chroot "$ROOTFS" apt-get install -y --no-install-recommends \
+  linux-image-generic initramfs-tools casper systemd-sysv sudo \
+  labwc seatd dbus-x11 network-manager plymouth plymouth-themes \
+  mesa-vulkan-drivers libgl1-mesa-dri libegl1 libfontconfig1 libfreetype6 \
+  libwayland-client0 libwayland-cursor0 libx11-6 libxkbcommon0 \
+  fonts-dejavu ca-certificates flatpak xz-utils
+
+# 4. Install compiled Rust GUI binaries and Hisn assets
+install -d "$ROOTFS/usr/bin" "$ROOTFS/usr/share/hisn" "$ROOTFS/usr/share/plymouth/themes/hisn"
+for bin in hisn-shell hisn-files hisn-runner hisn-store; do
+  install -m 0755 "$ROOT/target/x86_64-unknown-linux-gnu/release/$bin" "$ROOTFS/usr/bin/$bin"
+done
+install -m 0644 "$ROOT/assets/logo.svg" "$ROOTFS/usr/share/hisn/logo.svg"
+install -m 0644 "$ROOT/packaging/plymouth/hisn.plymouth" "$ROOTFS/usr/share/plymouth/themes/hisn/hisn.plymouth"
+install -m 0644 "$ROOT/packaging/plymouth/hisn.script" "$ROOTFS/usr/share/plymouth/themes/hisn/hisn.script"
+install -m 0644 "$ROOT/assets/logo.svg" "$ROOTFS/usr/share/plymouth/themes/hisn/logo.svg"
+
+# 5. Configure automatic login and Labwc + Hisn Shell startup
+mkdir -p "$ROOTFS/etc/labwc"
+cat > "$ROOTFS/etc/profile" <<'EOF'
 LANG=C.UTF-8
 LC_ALL=C.UTF-8
 if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
@@ -82,7 +109,7 @@ chroot "$ROOTFS" systemctl enable seatd NetworkManager || true
 chroot "$ROOTFS" apt-get clean
 rm -f "$ROOTFS/usr/bin/qemu-x86_64-static"
 
-# Build the compressed live filesystem using casper layout
+# 6. Build compressed filesystem and GRUB bootloader
 cleanup
 trap - EXIT
 rm -rf "$ROOTFS/var/cache/apt/archives"/* "$ROOTFS/tmp"/*
