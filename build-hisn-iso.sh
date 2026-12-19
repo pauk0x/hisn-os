@@ -5,7 +5,7 @@ OUT="${ROOT}/Hisn-OS-amd64.iso"
 WORK="${ROOT}/.build"
 ROOTFS="${WORK}/rootfs"
 ISODIR="${WORK}/iso"
-MIRROR="${HISN_MIRROR:-http://ubuntu.com}"
+MIRROR="${HISN_MIRROR:-http://archive.ubuntu.com/ubuntu}"
 SUITE="${HISN_SUITE:-noble}"
 export DEBIAN_FRONTEND=noninteractive
 
@@ -48,7 +48,7 @@ cp /etc/resolv.conf "$ROOTFS/etc/resolv.conf"
 cat > "$ROOTFS/etc/apt/sources.list" <<EOF
 deb $MIRROR $SUITE main universe restricted multiverse
 deb $MIRROR $SUITE-updates main universe restricted multiverse
-deb http://ubuntu.com $SUITE-security main universe restricted multiverse
+deb http://archive.ubuntu.com/ubuntu $SUITE-security main universe restricted multiverse
 EOF
 
 chroot "$ROOTFS" apt-get update
