@@ -3,29 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hisn OS 1.0 — نظام التشغيل السريع والمتكامل</title>
-  <meta name="description" content="Download Hisn OS 1.0 (64-bit ISO) — Fast, modern Ubuntu 24.04 &amp; KDE Plasma operating system with BIOS + UEFI boot, Brave browser, Flathub, and automatic updates." />
+  <title>Hisn OS 1.0 — نظام تشغيل عصري وسريع</title>
+  <meta name="description" content="Download Hisn OS 1.0 (x86_64 ISO) — Ultra-clean Ubuntu 24.04 LTS &amp; KDE Plasma desktop OS with BIOS + UEFI boot, Brave, Flatpak, Steam-ready graphics, and automatic APT updates." />
+  <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/png" href="assets/hisn-logo-3d.png" />
+
+  <!-- Google Fonts: IBM Plex Sans Arabic, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-0: #060913;
-      --bg-1: #0c1224;
-      --surface: rgba(17, 25, 48, 0.72);
-      --surface-strong: rgba(20, 30, 58, 0.9);
-      --border: rgba(148, 163, 255, 0.16);
-      --text: #f1f5f9;
-      --muted: #9aa7c7;
-      --primary: #7c5cff;
-      --primary-2: #38bdf8;
-      --accent: #22d3ee;
-      --warn-bg: rgba(245, 158, 11, 0.11);
-      --warn-border: rgba(245, 158, 11, 0.45);
-      --warn-text: #fde68a;
-      --radius: 18px;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --bg: #09090B;
+      --surface: #111114;
+      --surface-elevated: #16161A;
+      --surface-hover: #1A1A20;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(139, 92, 246, 0.36);
+
+      --text: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      --accent: #8B5CF6;
+      --accent-hover: #9D75FA;
+      --accent-soft: rgba(139, 92, 246, 0.12);
+      --accent-glow: rgba(139, 92, 246, 0.16);
+
+      --success: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.08);
+      --warn-border: rgba(245, 158, 11, 0.32);
+
+      --font-ar: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+      --font-en: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --container: 1140px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -33,194 +59,305 @@
 
     html {
       scroll-behavior: smooth;
+      background: var(--bg);
+      color-scheme: dark;
     }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Arabic", Tahoma, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.24), transparent 46%),
-        radial-gradient(circle at 12% 28%, rgba(56, 189, 248, 0.12), transparent 36%),
-        radial-gradient(circle at 88% 72%, rgba(124, 92, 255, 0.12), transparent 42%),
-        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-0) 100%);
+      background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      font-family: var(--font-ar);
       line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en);
+      line-height: 1.6;
+    }
+
+    /* Subtle architectural grid background (very quiet, Linear-inspired) */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 68% 42% at 50% -6%, rgba(139, 92, 246, 0.14), transparent 68%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.28) 55%, transparent 90%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.28) 55%, transparent 90%);
     }
 
     .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
+      width: min(var(--container), calc(100% - 32px));
+      margin-inline: auto;
     }
 
-    /* Header */
-    header {
+    /* Language switching */
+    html[lang="ar"] .en { display: none !important; }
+    html[lang="en"] .ar { display: none !important; }
+
+    /* Focus accessibility */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(6, 9, 19, 0.72);
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.76);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      height: 64px;
       gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.2px;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .brand img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 18px rgba(124, 92, 255, 0.45));
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0F0F14;
     }
 
-    .nav-actions {
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
 
     .nav-link {
-      color: var(--muted);
+      color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.94rem;
-      padding: 8px 12px;
-      border-radius: 10px;
-      transition: color 0.2s ease, background 0.2s ease;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.18s var(--ease), background 0.18s var(--ease);
+      white-space: nowrap;
     }
 
     .nav-link:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    .lang-btn {
-      background: rgba(124, 92, 255, 0.16);
-      color: #e9e4ff;
-      border: 1px solid rgba(124, 92, 255, 0.42);
-      padding: 7px 14px;
-      border-radius: 999px;
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding-inline: 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+
+    .lang-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .lang-toggle svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.8;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding-inline: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.88rem;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: background 0.18s var(--ease), transform 0.15s var(--ease);
+      white-space: nowrap;
     }
 
-    .lang-btn:hover {
-      background: rgba(124, 92, 255, 0.28);
-      transform: translateY(-1px);
+    .nav-cta:hover {
+      background: var(--accent-hover);
     }
 
-    /* Hero */
+    .nav-cta svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ================= HERO ================= */
     .hero {
-      padding: 78px 0 56px;
+      padding: 84px 0 64px;
       text-align: center;
     }
 
-    .badge {
+    .release-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 16px;
+      padding: 5px 12px 5px 10px;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #cbd5ff;
-      background: rgba(124, 92, 255, 0.14);
-      border: 1px solid rgba(124, 92, 255, 0.34);
-      margin-bottom: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 28px;
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
     }
 
-    .hero-logo-wrap {
-      position: relative;
-      width: 158px;
-      height: 158px;
-      margin: 0 auto 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .release-pill:hover {
+      border-color: var(--border-accent);
+      color: var(--text);
     }
 
-    .hero-logo-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(124, 92, 255, 0.42) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 72%);
-      filter: blur(18px);
-      z-index: 0;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      flex-shrink: 0;
     }
 
-    .hero-logo {
-      position: relative;
-      z-index: 1;
-      width: 146px;
-      height: 146px;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+    .hero h1 {
+      font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin-inline: auto;
+      margin-bottom: 20px;
+      color: var(--text);
     }
 
-    h1 {
-      font-size: clamp(2.15rem, 5vw, 3.65rem);
-      line-height: 1.18;
-      font-weight: 800;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 15%, #cfd9ff 58%, #7dd3fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    html[lang="ar"] .hero h1 {
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 .dim {
+      color: var(--text-secondary);
+      font-weight: 500;
     }
 
     .hero-sub {
-      max-width: 720px;
-      margin: 0 auto 34px;
-      color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.18rem);
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 630px;
+      margin-inline: auto;
+      margin-bottom: 34px;
+      line-height: 1.7;
     }
 
-    .cta-group {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 18px 32px;
-      border-radius: 14px;
-      font-size: 1.08rem;
-      font-weight: 700;
+      gap: 10px;
+      height: 46px;
+      padding-inline: 22px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #FFFFFF;
       text-decoration: none;
-      color: #fff;
-      background: linear-gradient(135deg, var(--primary) 0%, #5b6cff 55%, var(--primary-2) 100%);
-      box-shadow: 0 14px 40px rgba(99, 102, 241, 0.42);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 28px rgba(139, 92, 246, 0.28);
+      transition: background 0.18s var(--ease), transform 0.15s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 46px rgba(99, 102, 241, 0.56);
-      filter: brightness(1.06);
+      background: var(--accent-hover);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 12px 32px rgba(139, 92, 246, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
     }
 
     .btn-secondary {
@@ -228,582 +365,2217 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 17px 26px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
+      height: 46px;
+      padding-inline: 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
       color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
       border: 1px solid var(--border);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(148, 163, 255, 0.36);
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
     }
 
-    .meta-strip {
-      display: flex;
+    .btn-secondary svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+    }
+
+    .spec-line {
+      display: inline-flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 10px;
-    }
-
-    .meta-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Sections */
-    section {
-      padding: 58px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    /* Features Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(124, 92, 255, 0.42);
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(56, 189, 248, 0.16));
-      border: 1px solid rgba(124, 92, 255, 0.34);
-      margin-bottom: 14px;
+      gap: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 54px;
     }
 
-    .card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .spec-line .sep {
+      opacity: 0.4;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
+    /* ================= INTERACTIVE DESKTOP MOCKUP ================= */
+    .showcase-shell {
+      position: relative;
+      max-width: 1000px;
+      margin-inline: auto;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-strong);
+      background: #0B0B0F;
+      padding: 8px;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.03),
+        0 32px 90px -20px rgba(0, 0, 0, 0.85),
+        0 0 80px -30px rgba(139, 92, 246, 0.22);
+      direction: ltr;
+      text-align: left;
     }
 
-    /* Install Guide */
-    .install-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-
-    .install-card {
-      background: var(--surface-strong);
+    .desktop-screen {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 470px;
+      background:
+        radial-gradient(ellipse 60% 55% at 78% 18%, rgba(139, 92, 246, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 18% 85%, rgba(139, 92, 246, 0.08), transparent 70%),
+        linear-gradient(155deg, #0E0E14 0%, #09090D 52%, #0C0B12 100%);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
+      display: flex;
+      flex-direction: column;
     }
 
-    .install-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 14px;
+    /* Subtle wallpaper watermark */
+    .desktop-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.08;
+    }
+
+    .desktop-watermark img {
+      width: 240px;
+      height: 240px;
+      object-fit: contain;
+      filter: grayscale(35%);
+    }
+
+    /* KDE Top Panel */
+    .kde-topbar {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 34px;
+      padding-inline: 12px;
+      background: rgba(17, 17, 22, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-family: var(--font-en);
+    }
+
+    .kde-top-left, .kde-top-right {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .steps {
-      list-style: none;
-      counter-reset: step;
+    .kde-app-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .kde-app-chip img {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+    }
+
+    .workspace-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ws-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .ws-dot.active {
+      width: 14px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .tray-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .tray-group svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .kde-clock {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Desktop Workspace Body */
+    .desktop-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      padding: 20px 22px 76px;
+      align-items: start;
+    }
+
+    .desktop-icons {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .steps li {
-      counter-increment: step;
+    .d-icon {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      color: #dbe4ff;
-      font-size: 0.96rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
     }
 
-    .steps li::before {
-      content: counter(step);
-      flex: 0 0 28px;
-      height: 28px;
-      border-radius: 50%;
+    .d-icon:hover, .d-icon.active {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    .d-icon-glyph {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(124, 92, 255, 0.35);
-      border: 1px solid rgba(124, 92, 255, 0.6);
-      margin-top: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
     }
 
-    .tool-tags {
+    .d-icon-glyph.accent {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: #C4B5FD;
+    }
+
+    .d-icon-glyph svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Simulated Active Window */
+    .os-window {
+      width: 100%;
+      max-width: 720px;
+      justify-self: center;
+      align-self: center;
+      background: rgba(17, 17, 20, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .os-win-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 38px;
+      padding-inline: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .win-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .win-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .win-dot.close { background: #EF4444; opacity: 0.78; }
+    .win-dot.min { background: #F59E0B; opacity: 0.78; }
+    .win-dot.max { background: #22C55E; opacity: 0.78; }
+
+    .win-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .win-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .win-tab-btn {
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .win-tab-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    .win-tab-btn.active {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .win-panel {
+      display: none;
+      padding: 20px;
+    }
+
+    .win-panel.active {
+      display: block;
+    }
+
+    /* Panel 1: Terminal */
+    .terminal-body {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #D4D4D8;
+    }
+
+    .fetch-grid {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .fetch-logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #0D0D12;
+      object-fit: cover;
+      padding: 4px;
+    }
+
+    .fetch-kv {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 3px 10px;
+    }
+
+    .fetch-k {
+      color: #A78BFA;
+      font-weight: 500;
+    }
+
+    .fetch-v {
+      color: var(--text-secondary);
+    }
+
+    .term-prompt {
+      color: #71717A;
+    }
+
+    .term-cmd {
+      color: var(--text);
+    }
+
+    .term-ok {
+      color: var(--success);
+    }
+
+    .term-accent {
+      color: #C4B5FD;
+    }
+
+    /* Panel 2: Discover Store */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .store-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .store-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .store-name {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .store-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      color: #C4B5FD;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+    }
+
+    .store-badge.installed {
+      color: #86EFAC;
+      background: var(--success-soft);
+      border-color: rgba(34, 197, 94, 0.28);
+    }
+
+    .store-desc {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Panel 3: Calamares Preview */
+    .calamares-layout {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      font-family: var(--font-en);
+    }
+
+    .cal-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 1px solid var(--border);
+      padding-right: 14px;
+    }
+
+    .cal-step {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+
+    .cal-step.active {
+      background: var(--accent-soft);
+      color: #DDD6FE;
+      font-weight: 600;
+    }
+
+    .cal-option {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cal-option.selected {
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+    }
+
+    .cal-option-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cal-option-desc {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* Floating Dock */
+    .kde-dock-wrap {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .kde-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: rgba(17, 17, 22, 0.82);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .dock-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+
+    .dock-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .dock-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: #DDD6FE;
+    }
+
+    .dock-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      width: 12px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .dock-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin-inline: 2px;
+    }
+
+    .mockup-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    html[lang="ar"] .section-head h2 {
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* ================= BENTO GRID ================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.22s var(--ease), background 0.22s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #C4B5FD;
+      margin-bottom: 16px;
+    }
+
+    .card-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .bento-card h3 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .bento-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Bento Visual Widgets */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .metric-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .code-inline-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #09090B;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      direction: ltr;
+    }
+
+    .code-inline-box code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #DDD6FE;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding-inline: 10px;
+      border-radius: 7px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.16s, border-color 0.16s, background 0.16s;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .copy-btn.copied {
+      color: #86EFAC;
+      border-color: rgba(34, 197, 94, 0.35);
+      background: var(--success-soft);
+    }
+
+    .copy-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .chip-cloud {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .tag {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+    .app-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: #0B0B0F;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      font-family: var(--font-en);
     }
 
-    /* Safety Alert */
-    .warning-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
+    .app-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .privacy-list {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 24px;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .warning-icon {
-      font-size: 1.55rem;
-      line-height: 1.2;
+    .privacy-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .privacy-row svg {
+      width: 15px;
+      height: 15px;
+      color: var(--success);
       flex-shrink: 0;
     }
 
-    .warning-box h4 {
-      color: var(--warn-text);
-      font-size: 1.05rem;
+    /* ================= TABBED INSTALLATION GUIDE ================= */
+    .install-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding-inline: 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab-btn svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.85;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .step-list {
+      list-style: none;
+      counter-reset: install-step;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-list li {
+      counter-increment: install-step;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-list li::before {
+      content: counter(install-step);
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: #DDD6FE;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .step-desc code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #DDD6FE;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .side-specs {
+      background: #0B0B0F;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-specs h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .spec-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .spec-row span:last-child {
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    /* Safety Alert Box */
+    .alert-box {
+      margin-top: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+    }
+
+    .alert-icon {
+      flex: 0 0 22px;
+      color: var(--warn);
+      margin-top: 2px;
+    }
+
+    .alert-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .alert-box h4 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #FCD34D;
+      margin-bottom: 4px;
+    }
+
+    .alert-box p {
+      font-size: 0.89rem;
+      color: #FDE68A;
+      line-height: 1.65;
+      opacity: 0.92;
+    }
+
+    /* ================= BOTTOM CTA / REPO STRIP ================= */
+    .cta-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-panel h3 {
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
-    .warning-box p {
-      color: #fef3c7;
+    .cta-panel p {
+      color: var(--text-secondary);
       font-size: 0.95rem;
+      max-width: 540px;
     }
 
-    /* Repo Box */
-    .repo-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .repo-box code {
-      display: block;
-      direction: ltr;
-      text-align: left;
-      background: #050811;
-      border: 1px solid rgba(148, 163, 255, 0.22);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
-      color: #7dd3fc;
-      overflow-x: auto;
-    }
-
-    /* Footer */
+    /* ================= FOOTER ================= */
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0 42px;
-      margin-top: 32px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+      padding: 36px 0 44px;
+      margin-top: 40px;
     }
 
-    footer a {
-      color: #a5b4fc;
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
       text-decoration: none;
-      margin: 0 8px;
+      font-size: 0.85rem;
+      transition: color 0.16s var(--ease);
     }
 
-    footer a:hover {
-      color: #fff;
-      text-decoration: underline;
+    .footer-links a:hover {
+      color: var(--text);
     }
 
-    /* Language switching */
-    html[lang="ar"] .en { display: none !important; }
-    html[lang="en"] .ar { display: none !important; }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .install-grid { grid-template-columns: 1fr; }
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .span-7, .span-5, .span-4 {
+        grid-column: span 12;
+      }
+      .panel-grid {
+        grid-template-columns: 1fr;
+      }
+      .store-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .calamares-layout {
+        grid-template-columns: 1fr;
+      }
+      .cal-steps {
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+      }
     }
 
-    @media (max-width: 620px) {
-      .grid { grid-template-columns: 1fr; }
-      .nav-link { display: none; }
-      .hero { padding: 52px 0 38px; }
-      .btn-primary, .btn-secondary { width: 100%; }
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 58px 0 46px;
+      }
+      .desktop-body {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 74px;
+      }
+      .desktop-icons {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .fetch-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+      .fetch-kv {
+        text-align: left;
+      }
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+      .tab-panel {
+        padding: 22px 18px;
+      }
+      .cta-panel {
+        padding: 28px 22px;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-tag {
+        display: none;
+      }
+      .store-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-cta span {
+        display: none;
+      }
+      .nav-cta {
+        padding-inline: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
       <a class="brand" href="#">
-        <img src="assets/hisn-logo-3d.png" alt="Hisn OS Logo" />
+        <img class="brand-logo" src="assets/hisn-logo-3d.png" alt="Hisn OS" />
         <span>Hisn OS</span>
+        <span class="brand-tag">1.0</span>
       </a>
-      <nav class="nav-actions">
+
+      <nav class="nav-links" aria-label="Primary navigation">
         <a class="nav-link" href="#features">
-          <span class="ar">المميزات</span>
+          <span class="ar">المزايا</span>
           <span class="en">Features</span>
         </a>
         <a class="nav-link" href="#install">
-          <span class="ar">طريقة التثبيت</span>
+          <span class="ar">دليل التثبيت</span>
           <span class="en">Install Guide</span>
         </a>
+        <a class="nav-link" href="#repo">
+          <span class="ar">المستودع</span>
+          <span class="en">APT Repo</span>
+        </a>
         <a class="nav-link" href="https://github.com/pauk0x/hisn-os" target="_blank" rel="noopener">GitHub</a>
-        <button id="langToggle" class="lang-btn" type="button">English</button>
       </nav>
+
+      <div class="nav-controls">
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langLabel">EN</span>
+        </button>
+
+        <a class="nav-cta" href="https://github.com/pauk0x/hisn-os/releases/latest/download/Hisn-OS-amd64.iso" aria-label="Download Hisn OS 1.0 ISO">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="ar">تحميل</span>
+          <span class="en">Download</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
+  <main>
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="badge">
-        <span>🛡️</span>
-        <span class="ar">الإصدار الرسمي 1.0 • مبني على Ubuntu 24.04 LTS</span>
-        <span class="en">Official Release 1.0 • Powered by Ubuntu 24.04 LTS</span>
-      </div>
-
-      <div class="hero-logo-wrap">
-        <img class="hero-logo" src="assets/hisn-logo-3d.png" alt="Hisn OS 3D Logo" />
-      </div>
-
-      <h1>
-        <span class="ar">نظام حصن — Hisn OS 1.0</span>
-        <span class="en">Hisn OS 1.0 Operating System</span>
-      </h1>
-
-      <p class="hero-sub">
-        <span class="ar">نظام تشغيل عصري وسريع بواجهة KDE Plasma متكاملة، جاهز للعمل على الأجهزة الحقيقية والافتراضية بدعم الإقلاع المزدوج (BIOS + UEFI) وتحديثات تلقائية عبر مستودع رسمي.</span>
-        <span class="en">A fast, modern desktop OS powered by full KDE Plasma. Ready for real hardware and virtual machines with dual BIOS + UEFI boot, built-in Brave browser, Flathub apps, and automatic OTA updates.</span>
-      </p>
-
-      <div class="cta-group">
-        <a class="btn-primary" href="https://github.com/pauk0x/hisn-os/releases/latest/download/Hisn-OS-amd64.iso">
-          <span>⬇️</span>
-          <span>Download Hisn OS 1.0 - 64-bit ISO</span>
+      <div class="container">
+        <a class="release-pill" href="https://github.com/pauk0x/hisn-os/releases/latest" target="_blank" rel="noopener">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="ar">الإصدار الرسمي Hisn OS 1.0 متاح الآن</span>
+          <span class="en">Hisn OS 1.0 Official Release is now available</span>
+          <span class="mono" style="opacity:0.65">→</span>
         </a>
-        <a class="btn-secondary" href="#install">
-          <span class="ar">📖 دليل التثبيت</span>
-          <span class="en">📖 Installation Guide</span>
-        </a>
-      </div>
 
-      <div class="meta-strip">
-        <span>💻 <span class="ar">معمارية 64-bit (amd64)</span><span class="en">64-bit Architecture (amd64)</span></span>
-        <span>⚡ <span class="ar">إقلاع BIOS + UEFI</span><span class="en">Dual Boot BIOS + UEFI</span></span>
-        <span>🔄 <span class="ar">تحديثات تلقائية عبر APT</span><span class="en">Automatic APT Updates</span></span>
+        <h1>
+          <span class="ar">نظام تشغيل صُمّم للسرعة والهدوء.<br /><span class="dim">بواجهة KDE Plasma متكاملة.</span></span>
+          <span class="en">A desktop OS built for speed.<br /><span class="dim">Powered by KDE Plasma &amp; Ubuntu LTS.</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          <span class="ar">تجربة سطح مكتب عصرية ومستقرة مبنية على Ubuntu 24.04 LTS، مع دعم الإقلاع المزدوج (BIOS + UEFI)، متصفح Brave، مستودع Flathub، وتحديثات تلقائية عبر APT دون تعقيد.</span>
+          <span class="en">A clean, fast, and reliable Linux desktop based on Ubuntu 24.04 LTS. Ships with dual BIOS + UEFI boot, Brave browser, Flathub apps, Steam-ready graphics, and automated APT updates.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://github.com/pauk0x/hisn-os/releases/latest/download/Hisn-OS-amd64.iso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Hisn OS 1.0 ISO</span>
+          </a>
+
+          <a class="btn-secondary" href="#install">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span class="ar">دليل التثبيت</span>
+            <span class="en">Install Guide</span>
+          </a>
+        </div>
+
+        <div class="spec-line" aria-label="Release specifications">
+          <span>x86_64</span>
+          <span class="sep">•</span>
+          <span>KDE Plasma</span>
+          <span class="sep">•</span>
+          <span>Ubuntu 24.04 LTS Base</span>
+          <span class="sep">•</span>
+          <span>BIOS + UEFI</span>
+        </div>
+
+        <!-- Interactive Desktop Mockup -->
+        <div class="showcase-shell" role="region" aria-label="Interactive Hisn OS desktop preview">
+          <div class="desktop-screen">
+            <div class="desktop-watermark" aria-hidden="true">
+              <img src="assets/hisn-logo-3d.png" alt="" />
+            </div>
+
+            <!-- KDE Top Panel -->
+            <div class="kde-topbar">
+              <div class="kde-top-left">
+                <div class="kde-app-chip">
+                  <img src="assets/hisn-logo-3d.png" alt="Hisn OS" />
+                  <span>Hisn OS</span>
+                </div>
+                <div class="workspace-dots" aria-hidden="true">
+                  <span class="ws-dot active"></span>
+                  <span class="ws-dot"></span>
+                  <span class="ws-dot"></span>
+                </div>
+              </div>
+              <div class="kde-top-right">
+                <div class="tray-group" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <span class="kde-clock" id="desktopClock">16:58</span>
+              </div>
+            </div>
+
+            <!-- Workspace -->
+            <div class="desktop-body">
+              <!-- Desktop Shortcut Icons -->
+              <div class="desktop-icons">
+                <button class="d-icon active" type="button" data-mock-target="terminal">
+                  <span class="d-icon-glyph">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5"></polyline>
+                      <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                  </span>
+                  <span>Konsole</span>
+                </button>
+
+                <button class="d-icon" type="button" data-mock-target="discover">
+                  <span class="d-icon-glyph">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                  </span>
+                  <span>Discover</span>
+                </button>
+
+                <button class="d-icon" type="button" data-mock-target="installer">
+                  <span class="d-icon-glyph accent">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                  </span>
+                  <span>Install Hisn OS</span>
+                </button>
+              </div>
+
+              <!-- Interactive Window -->
+              <div class="os-window">
+                <div class="os-win-header">
+                  <div class="win-controls" aria-hidden="true">
+                    <span class="win-dot close"></span>
+                    <span class="win-dot min"></span>
+                    <span class="win-dot max"></span>
+                  </div>
+                  <div class="win-title" id="mockWinTitle">hisn@desktop: ~</div>
+                  <div class="win-tabs">
+                    <button class="win-tab-btn active" type="button" data-mock-target="terminal">Terminal</button>
+                    <button class="win-tab-btn" type="button" data-mock-target="discover">Discover</button>
+                    <button class="win-tab-btn" type="button" data-mock-target="installer">Installer</button>
+                  </div>
+                </div>
+
+                <!-- View 1: Terminal -->
+                <div class="win-panel active" data-mock-panel="terminal">
+                  <div class="terminal-body">
+                    <div><span class="term-prompt">hisn@os:~$</span> <span class="term-cmd">neofetch --hisn</span></div>
+                    <div class="fetch-grid">
+                      <img class="fetch-logo" src="assets/hisn-logo-3d.png" alt="Hisn OS Emblem" />
+                      <div class="fetch-kv">
+                        <span class="fetch-k">OS</span><span class="fetch-v">Hisn OS 1.0 x86_64</span>
+                        <span class="fetch-k">Base</span><span class="fetch-v">Ubuntu 24.04 LTS (noble)</span>
+                        <span class="fetch-k">DE</span><span class="fetch-v">KDE Plasma (kubuntu-desktop)</span>
+                        <span class="fetch-k">Boot</span><span class="fetch-v">Dual BIOS + UEFI (Calamares)</span>
+                        <span class="fetch-k">Graphics</span><span class="fetch-v">Mesa + Vulkan Ready</span>
+                        <span class="fetch-k">Browser</span><span class="fetch-v">Brave Browser (Pre-installed)</span>
+                      </div>
+                    </div>
+                    <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06);">
+                      <div><span class="term-prompt">hisn@os:~$</span> <span class="term-cmd">sudo apt update</span></div>
+                      <div class="term-ok">Hit:1 https://pauk0x.github.io/hisn-os/repo ./ InRelease</div>
+                      <div><span class="term-accent">hisn-os-branding</span> is already the newest version.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View 2: Discover Store -->
+                <div class="win-panel" data-mock-panel="discover">
+                  <div style="display:flex; align-items:center; justify-content:space-between; font-family:var(--font-en);">
+                    <div style="font-size:0.86rem; font-weight:600; color:var(--text);">Discover Software Center</div>
+                    <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted);">Flathub backend: enabled</div>
+                  </div>
+                  <div class="store-grid">
+                    <div class="store-item">
+                      <div class="store-top">
+                        <span class="store-name">Brave Browser</span>
+                        <span class="store-badge installed">Built-in</span>
+                      </div>
+                      <span class="store-desc">Privacy-first fast web browser</span>
+                    </div>
+                    <div class="store-item">
+                      <div class="store-top">
+                        <span class="store-name">Steam</span>
+                        <span class="store-badge">Flathub</span>
+                      </div>
+                      <span class="store-desc">PC gaming &amp; Proton ready</span>
+                    </div>
+                    <div class="store-item">
+                      <div class="store-top">
+                        <span class="store-name">Lutris</span>
+                        <span class="store-badge">Flathub</span>
+                      </div>
+                      <span class="store-desc">Open gaming platform</span>
+                    </div>
+                    <div class="store-item">
+                      <div class="store-top">
+                        <span class="store-name">Discord</span>
+                        <span class="store-badge">Flathub</span>
+                      </div>
+                      <span class="store-desc">Voice, chat &amp; communities</span>
+                    </div>
+                    <div class="store-item">
+                      <div class="store-top">
+                        <span class="store-name">VS Code</span>
+                        <span class="store-badge">Flathub</span>
+                      </div>
+                      <span class="store-desc">Modern developer editor</span>
+                    </div>
+                    <div class="store-item">
+                      <div class="store-top">
+                        <span class="store-name">OBS Studio</span>
+                        <span class="store-badge">Flathub</span>
+                      </div>
+                      <span class="store-desc">Recording &amp; live streaming</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View 3: Calamares Installer -->
+                <div class="win-panel" data-mock-panel="installer">
+                  <div class="calamares-layout">
+                    <div class="cal-steps">
+                      <div class="cal-step">1. Welcome</div>
+                      <div class="cal-step">2. Location</div>
+                      <div class="cal-step">3. Keyboard</div>
+                      <div class="cal-step active">4. Partitions</div>
+                      <div class="cal-step">5. Summary</div>
+                    </div>
+                    <div>
+                      <div style="font-size:0.86rem; font-weight:600; color:var(--text); margin-bottom:4px;">Select installation mode</div>
+                      <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:8px;">Keep Windows safe when installing side-by-side.</div>
+                      <div class="cal-option selected">
+                        <div class="cal-option-title">Install alongside Windows (Recommended)</div>
+                        <div class="cal-option-desc">Hisn OS will shrink free space safely and preserve your personal files.</div>
+                      </div>
+                      <div class="cal-option">
+                        <div class="cal-option-title">Manual partitioning</div>
+                        <div class="cal-option-desc">Choose your exact unallocated space or dedicated drive manually.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Dock -->
+            <div class="kde-dock-wrap">
+              <div class="kde-dock" role="toolbar" aria-label="Simulated Hisn OS dock">
+                <button class="dock-btn active" type="button" data-mock-target="terminal" title="Konsole Terminal" aria-label="Preview Konsole Terminal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                </button>
+                <button class="dock-btn" type="button" data-mock-target="discover" title="Discover Store" aria-label="Preview Discover Store">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                    <path d="M3 6h18"></path>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                </button>
+                <button class="dock-btn" type="button" data-mock-target="installer" title="Calamares Installer" aria-label="Preview Calamares Installer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <span class="dock-sep" aria-hidden="true"></span>
+                <a class="dock-btn" href="https://github.com/pauk0x/hisn-os" target="_blank" rel="noopener" title="GitHub Repository" aria-label="Open GitHub Repository">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mockup-hint">
+          <span class="ar">اضغط على أيقونات الشريط السفلي أو التبويبات أعلاه لتجربة نوافذ Hisn OS التفاعلية.</span>
+          <span class="en">Click the dock icons or window tabs above to explore Hisn OS interactively.</span>
+        </p>
       </div>
     </section>
 
-    <!-- Features -->
-    <section id="features">
-      <div class="section-head">
-        <h2>
-          <span class="ar">مصمم للسرعة والاستقرار والسهولة</span>
-          <span class="en">Built for Speed, Stability &amp; Simplicity</span>
-        </h2>
-        <p>
-          <span class="ar">كل ما تحتاجه لتجربة سطح مكتب متكاملة مباشرة بعد التثبيت بدون تعقيد.</span>
-          <span class="en">Everything you need for a complete desktop experience right out of the box.</span>
-        </p>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <div class="icon-box">🚀</div>
-          <h3>
-            <span class="ar">واجهة KDE Plasma كاملة</span>
-            <span class="en">Full KDE Plasma Desktop</span>
-          </h3>
+    <!-- Bento Grid Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Architecture</span>
+          <h2>
+            <span class="ar">مصمّم بدقة للاستخدام اليومي والأداء العالي</span>
+            <span class="en">Engineered for speed, clarity, and control</span>
+          </h2>
           <p>
-            <span class="ar">أداء فائق واستجابة سريعة بفضل قاعدة Ubuntu 24.04 (noble) وحزمة kubuntu-desktop الرسمية مع تسريع رسوميات Mesa و Vulkan.</span>
-            <span class="en">Smooth, responsive performance built on Ubuntu 24.04 (noble) with official kubuntu-desktop, Mesa, and Vulkan support.</span>
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon-box">⚡</div>
-          <h3>
-            <span class="ar">دعم الإقلاع المزدوج BIOS + UEFI</span>
-            <span class="en">Dual BIOS + UEFI Boot</span>
-          </h3>
-          <p>
-            <span class="ar">يعمل بسلاسة على أجهزة اللابتوب والكمبيوتر الحديثة والقديمة، بالإضافة إلى توافق جاهز مع VirtualBox.</span>
-            <span class="en">Boots reliably on both modern UEFI laptops and legacy BIOS PCs, with built-in VirtualBox guest additions.</span>
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon-box">🌐</div>
-          <h3>
-            <span class="ar">متصفح Brave مدمج</span>
-            <span class="en">Brave Browser Built-in</span>
-          </h3>
-          <p>
-            <span class="ar">تصفح سريع وخصوصية عالية منذ اللحظة الأولى، مع ضبط تلقائي ليعمل بسلاسة في المحاكاة والواقع.</span>
-            <span class="en">Fast, privacy-first browsing from the first launch, pre-configured to run smoothly on VMs and real hardware.</span>
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon-box">🛍️</div>
-          <h3>
-            <span class="ar">متجر تطبيقات Discover + Flathub</span>
-            <span class="en">Discover Store + Flathub</span>
-          </h3>
-          <p>
-            <span class="ar">آلاف التطبيقات المجانية والمفتوحة المصدر جاهزة للتثبيت بنقرة واحدة عبر مستودع Flathub المفعّل مسبقاً.</span>
-            <span class="en">Thousands of apps ready to install with one click through the pre-configured Flathub backend in Discover.</span>
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon-box">🔄</div>
-          <h3>
-            <span class="ar">تحديثات جماعية تلقائية</span>
-            <span class="en">Automatic OTA Updates</span>
-          </h3>
-          <p>
-            <span class="ar">حزمة hisn-os-branding ومستودع APT الرسمي يضمنان وصول تحديثات الهوية والإعدادات لكل المستخدمين تلقائياً.</span>
-            <span class="en">The official hisn-os-branding package and APT repository deliver seamless updates to every Hisn OS user.</span>
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon-box">💽</div>
-          <h3>
-            <span class="ar">مثبّت Calamares المباشر</span>
-            <span class="en">Easy Calamares Installer</span>
-          </h3>
-          <p>
-            <span class="ar">أيقونة Install Hisn OS مباشرة على سطح المكتب لتثبيت النظام بواجهة رسومية سهلة وواضحة خلال دقائق.</span>
-            <span class="en">Launch Install Hisn OS straight from the desktop for a clean, guided graphical installation in minutes.</span>
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Installation Guide -->
-    <section id="install">
-      <div class="section-head">
-        <h2>
-          <span class="ar">طريقة التثبيت</span>
-          <span class="en">How to Install Hisn OS</span>
-        </h2>
-        <p>
-          <span class="ar">اختر الطريقة المناسبة لك: عبر فلاشة USB أو مباشرة من القرص الصلب بدون فلاشة.</span>
-          <span class="en">Choose your preferred method: via USB flash drive or directly from your hard drive without USB.</span>
-        </p>
-      </div>
-
-      <div class="install-grid">
-        <!-- USB -->
-        <article class="install-card">
-          <h3>
-            <span>🔌</span>
-            <span class="ar">التثبيت عبر فلاشة USB</span>
-            <span class="en">Install via USB Drive</span>
-          </h3>
-          <ol class="steps">
-            <li>
-              <span class="ar">حمّل ملف <strong>Hisn-OS-amd64.iso</strong> من الزر أعلاه، وأحضر فلاشة USB بسعة 8GB على الأقل.</span>
-              <span class="en">Download <strong>Hisn-OS-amd64.iso</strong> above and prepare a USB drive with at least 8GB capacity.</span>
-            </li>
-            <li>
-              <span class="ar">افتح برنامج <strong>Rufus</strong> (على ويندوز) أو <strong>BalenaEtcher</strong> (ويندوز / ماك / لينكس).</span>
-              <span class="en">Open <strong>Rufus</strong> (Windows) or <strong>BalenaEtcher</strong> (Windows / macOS / Linux).</span>
-            </li>
-            <li>
-              <span class="ar">اختر ملف الـ ISO وحدد فلاشة الـ USB ثم اضغط <strong>Start / Flash</strong> وانتظر اكتمال الحرق.</span>
-              <span class="en">Select the ISO file and your USB drive, then click <strong>Start / Flash</strong> and wait for completion.</span>
-            </li>
-            <li>
-              <span class="ar">أعد تشغيل الجهاز واضغط زر الإقلاع (F12 / F2 / Esc)، أقلع من الفلاشة، ثم افتح أيقونة <strong>Install Hisn OS</strong> على سطح المكتب.</span>
-              <span class="en">Reboot, open your Boot Menu (F12 / F2 / Esc), boot from USB, and launch <strong>Install Hisn OS</strong> on the desktop.</span>
-            </li>
-          </ol>
-          <div class="tool-tags">
-            <span class="tag">Rufus</span>
-            <span class="tag">BalenaEtcher</span>
-            <span class="tag">BIOS &amp; UEFI</span>
-          </div>
-        </article>
-
-        <!-- No USB -->
-        <article class="install-card">
-          <h3>
-            <span>💾</span>
-            <span class="ar">التثبيت بدون فلاشة (عبر القرص الصلب)</span>
-            <span class="en">Install Without USB (Hard Drive)</span>
-          </h3>
-          <ol class="steps">
-            <li>
-              <span class="ar">حمّل برنامج <strong>UNetbootin</strong> المجاني على جهازك الذي يعمل بنظام ويندوز.</span>
-              <span class="en">Download the free <strong>UNetbootin</strong> utility on your Windows computer.</span>
-            </li>
-            <li>
-              <span class="ar">اختر خيار <strong>Diskimage</strong> (صورة قرص) بصيغة ISO وحدد ملف <strong>Hisn-OS-amd64.iso</strong>.</span>
-              <span class="en">Select the <strong>Diskimage</strong> (ISO) option and browse to your downloaded <strong>Hisn-OS-amd64.iso</strong>.</span>
-            </li>
-            <li>
-              <span class="ar">من الأسفل غيّر النوع (Type) إلى <strong>Hard Disk</strong> وحدد القرص (مثل <code>C:\</code>) ثم اضغط <strong>OK</strong>.</span>
-              <span class="en">Set <strong>Type</strong> to <strong>Hard Disk</strong>, choose your drive (e.g. <code>C:\</code>), and click <strong>OK</strong>.</span>
-            </li>
-            <li>
-              <span class="ar">أعد تشغيل الجهاز واختر <strong>UNetbootin</strong> من قائمة الإقلاع، ثم افتح أيقونة <strong>Install Hisn OS</strong> لبدء التثبيت.</span>
-              <span class="en">Reboot, pick <strong>UNetbootin</strong> from the boot menu, and launch <strong>Install Hisn OS</strong> to complete installation.</span>
-            </li>
-          </ol>
-          <div class="tool-tags">
-            <span class="tag">UNetbootin</span>
-            <span class="tag">No USB Needed</span>
-            <span class="tag">Dual Boot</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Safety Warning -->
-      <div class="warning-box" role="alert">
-        <div class="warning-icon">⚠️</div>
-        <div>
-          <h4>
-            <span class="ar">تنبيه أمان مهم: الحفاظ على ملفات ويندوز عند التثبيت الجانبي</span>
-            <span class="en">Important Safety Warning: Protecting Your Windows Files</span>
-          </h4>
-          <p>
-            <span class="ar">إذا كنت ترغب في تثبيت Hisn OS بجانب نظام ويندوز (Dual Boot)، قم أولاً بأخذ نسخة احتياطية من ملفاتك المهمة، وتأكد داخل مثبّت <strong>Calamares</strong> من اختيار <strong>«التثبيت بجانب النظام الحالي / Install alongside»</strong> أو تقليص المساحة الفارغة يدوياً. <strong>تجنّب اختيار «مسح القرص بالكامل / Erase disk»</strong> حتى لا يتم حذف نظام ويندوز أو ملفاتك الشخصية.</span>
-            <span class="en">If you are installing Hisn OS alongside Windows (Dual Boot), back up your important files first. Inside the <strong>Calamares</strong> installer, make sure to choose <strong>“Install alongside”</strong> (or select unallocated space manually). <strong>Do NOT choose “Erase disk”</strong> if you want to keep Windows and your personal files safe.</span>
+            <span class="ar">كل ما تحتاجه لتجربة لينكس مستقرة وسريعة مباشرة بعد التثبيت — بدون حزم زائدة أو إعدادات معقدة.</span>
+            <span class="en">Everything you expect from a modern workstation OS, thoughtfully pre-configured and free of unnecessary bloat.</span>
           </p>
         </div>
-      </div>
 
-      <!-- APT Repository -->
-      <div class="repo-box">
-        <h3>
-          <span class="ar">🔄 مستودع التحديثات الرسمي (APT Repository)</span>
-          <span class="en">🔄 Official APT Updates Repository</span>
-        </h3>
-        <p style="color: var(--muted); font-size: 0.94rem;">
-          <span class="ar">مُضاف تلقائياً داخل كل نسخة من Hisn OS لتحديث حزمة الهوية والإعدادات عبر الطرفية أو المتجر:</span>
-          <span class="en">Pre-configured in every Hisn OS installation to receive branding and system configuration updates automatically:</span>
-        </p>
-        <code>deb [trusted=yes] https://pauk0x.github.io/hisn-os/repo ./</code>
+        <div class="bento-grid">
+          <!-- Card 1: Performance & Speed (Large) -->
+          <article class="bento-card span-7">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">الأداء والسرعة الفائقة</span>
+                <span class="en">Responsive Performance &amp; Speed</span>
+              </h3>
+              <p>
+                <span class="ar">مبني على قاعدة Ubuntu 24.04 LTS (noble) المستقرة مع بيئة KDE Plasma الكاملة وتسريع رسوميات Mesa و Vulkan، لتجربة سلسة على الأجهزة الحقيقية والبيئات الافتراضية على حد سواء.</span>
+                <span class="en">Built on the rock-solid Ubuntu 24.04 LTS (noble) base with full KDE Plasma desktop, Mesa, and Vulkan acceleration — smooth on modern hardware and virtual machines alike.</span>
+              </p>
+            </div>
+            <div class="metric-strip">
+              <div class="metric-box">
+                <div class="metric-val">24.04 LTS</div>
+                <div class="metric-lbl">
+                  <span class="ar">قاعدة Ubuntu طويلة الدعم</span>
+                  <span class="en">Ubuntu Long-Term Base</span>
+                </div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">KDE Plasma</div>
+                <div class="metric-lbl">
+                  <span class="ar">واجهة سريعة وقابلة للتخصيص</span>
+                  <span class="en">Modern Desktop Shell</span>
+                </div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">Mesa + Vulkan</div>
+                <div class="metric-lbl">
+                  <span class="ar">تسريع رسوميات مدمج</span>
+                  <span class="en">Hardware Acceleration</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Automatic APT Updates -->
+          <article class="bento-card span-5" id="repo">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">تحديثات تلقائية عبر APT Repo</span>
+                <span class="en">Automatic APT Repository Updates</span>
+              </h3>
+              <p>
+                <span class="ar">حزمة <span class="mono">hisn-os-branding</span> ومستودع APT الرسمي مدمجان مسبقاً لضمان وصول تحديثات النظام والإعدادات لكل المستخدمين تلقائياً.</span>
+                <span class="en">The official <span class="mono">hisn-os-branding</span> package and APT repository are pre-configured to deliver seamless OTA updates to every installation.</span>
+              </p>
+            </div>
+            <div class="code-inline-box">
+              <code id="aptRepoCmd">deb [trusted=yes] https://pauk0x.github.io/hisn-os/repo ./</code>
+              <button class="copy-btn" type="button" data-copy-target="aptRepoCmd" aria-label="Copy APT repository line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Privacy & Security -->
+          <article class="bento-card span-5">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">الخصوصية والأمان</span>
+                <span class="en">Privacy &amp; Security by Default</span>
+              </h3>
+              <p>
+                <span class="ar">بيئة شفافة ومفتوحة المصدر بالكامل، مع متصفح Brave جاهز لحماية خصوصيتك منذ لحظة الإقلاع الأولى.</span>
+                <span class="en">Fully open-source foundation with Brave pre-installed to keep browsing fast, clean, and tracker-free from day one.</span>
+              </p>
+            </div>
+            <div class="privacy-list">
+              <div class="privacy-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="ar">متصفح Brave مع حجب الإعلانات والتتبع مدمج</span>
+                <span class="en">Brave Browser built-in with Shields enabled</span>
+              </div>
+              <div class="privacy-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="ar">مشروع مفتوح المصدر متاح للفحص على GitHub</span>
+                <span class="en">100% open-source repository on GitHub</span>
+              </div>
+              <div class="privacy-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="ar">خيارات تثبيت جانبي آمنة عبر Calamares</span>
+                <span class="en">Guided Dual Boot safety via Calamares</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Gaming & Apps Ready (Large) -->
+          <article class="bento-card span-7">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="12" x2="10" y2="12"></line>
+                  <line x1="8" y1="10" x2="8" y2="14"></line>
+                  <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                  <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                  <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">التوافق مع الألعاب والتطبيقات</span>
+                <span class="en">Gaming &amp; Apps Ready Out of the Box</span>
+              </h3>
+              <p>
+                <span class="ar">آلاف التطبيقات المجانية والألعاب متاحة بنقرة واحدة عبر متجر Discover ومستودع Flathub المفعّل مسبقاً، مع جاهزية كاملة لمكتبة Steam و Lutris و Brave.</span>
+                <span class="en">Install thousands of desktop apps and games in one click through Discover with Flathub pre-enabled — ready for Brave, Flatpak, Steam, and Lutris.</span>
+              </p>
+            </div>
+            <div class="chip-cloud">
+              <span class="app-chip"><span class="app-chip-dot"></span>Brave Browser</span>
+              <span class="app-chip"><span class="app-chip-dot"></span>Flatpak / Flathub</span>
+              <span class="app-chip"><span class="app-chip-dot"></span>Steam-ready</span>
+              <span class="app-chip"><span class="app-chip-dot"></span>Lutris</span>
+              <span class="app-chip"><span class="app-chip-dot"></span>Discover Store</span>
+              <span class="app-chip"><span class="app-chip-dot"></span>Vulkan / Mesa</span>
+            </div>
+          </article>
+
+          <!-- Compact Bottom Row: 3 focused cards -->
+          <article class="bento-card span-4">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">إقلاع BIOS + UEFI مزدوج</span>
+                <span class="en">Dual BIOS + UEFI Boot</span>
+              </h3>
+              <p>
+                <span class="ar">يعمل بسلاسة على أجهزة الكمبيوتر الحديثة والقديمة بدون إعدادات معقدة.</span>
+                <span class="en">Boots reliably on both modern UEFI laptops and legacy BIOS desktops.</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">مثبّت Calamares المباشر</span>
+                <span class="en">Calamares Guided Installer</span>
+              </h3>
+              <p>
+                <span class="ar">أيقونة Install Hisn OS مباشرة على سطح المكتب لتثبيت سهل خلال دقائق.</span>
+                <span class="en">Clean graphical installation directly from the live desktop in minutes.</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+              </div>
+              <h3>
+                <span class="ar">جاهز للبيئات الافتراضية</span>
+                <span class="en">VM Guest Additions Ready</span>
+              </h3>
+              <p>
+                <span class="ar">دعم مدمج لـ VirtualBox و VMware للتجربة السريعة بدقة شاشة كاملة.</span>
+                <span class="en">Built-in VirtualBox guest additions for smooth full-screen testing.</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Installation Guide -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Installation</span>
+          <h2>
+            <span class="ar">دليل التثبيت التفاعلي</span>
+            <span class="en">Choose how you want to install</span>
+          </h2>
+          <p>
+            <span class="ar">اختر الطريقة المناسبة لجهازك: عبر فلاشة USB، مباشرة بدون فلاشة، أو للتجربة داخل بيئة افتراضية.</span>
+            <span class="en">Pick your preferred path — flash a USB drive, boot directly from Windows, or test safely inside a virtual machine.</span>
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="install-tabs" role="tablist" aria-label="Installation methods">
+          <button class="tab-btn" type="button" role="tab" id="tab-usb" aria-controls="panel-usb" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="7" r="1"></circle>
+              <circle cx="4" cy="20" r="1"></circle>
+              <path d="M4.7 19.3 19 5"></path>
+              <path d="m21 3-3 1 2 2Z"></path>
+              <path d="M9.26 7.68 5 12l2 5"></path>
+              <path d="m10 14 5 2 3.5-3.5"></path>
+              <path d="m18 12 1-1 1 1-1 1Z"></path>
+            </svg>
+            <span class="ar">فلاشة USB</span>
+            <span class="en">USB Flash Drive</span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" id="tab-nousb" aria-controls="panel-nousb" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="12" x2="2" y2="12"></line>
+              <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+              <line x1="6" y1="16" x2="6.01" y2="16"></line>
+              <line x1="10" y1="16" x2="10.01" y2="16"></line>
+            </svg>
+            <span class="ar">بدون فلاشة (UNetbootin)</span>
+            <span class="en">No USB (UNetbootin)</span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" id="tab-vm" aria-controls="panel-vm" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span class="ar">بيئة افتراضية (VM)</span>
+            <span class="en">Virtual Machine</span>
+          </button>
+        </div>
+
+        <!-- Tab Panel 1: USB -->
+        <div class="tab-panel active" role="tabpanel" id="panel-usb" aria-labelledby="tab-usb">
+          <div class="panel-grid">
+            <ol class="step-list">
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">تحميل ملف الـ ISO الرسمي</span>
+                    <span class="en">Download the official ISO image</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">قم بتحميل <code>Hisn-OS-amd64.iso</code> من زر التحميل أعلى الصفحة، وجهّز فلاشة USB بسعة 8GB على الأقل.</span>
+                    <span class="en">Download <code>Hisn-OS-amd64.iso</code> from the button above and prepare an empty USB drive (8GB or larger).</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">تشغيل برنامج الحرق</span>
+                    <span class="en">Open Rufus or BalenaEtcher</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">استخدم <strong>Rufus</strong> على نظام ويندوز، أو <strong>BalenaEtcher</strong> على ويندوز و ماك و لينكس.</span>
+                    <span class="en">Use <strong>Rufus</strong> on Windows, or <strong>BalenaEtcher</strong> on Windows, macOS, or Linux.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">كتابة الصورة على الفلاشة</span>
+                    <span class="en">Flash the ISO to your USB drive</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">حدد ملف الـ ISO واختر فلاشة الـ USB ثم اضغط <code>Start / Flash</code> وانتظر حتى تكتمل العملية بنجاح.</span>
+                    <span class="en">Select the ISO file, pick your USB drive, click <code>Start / Flash</code>, and wait for verification to finish.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">الإقلاع وبدء التثبيت</span>
+                    <span class="en">Boot from USB and install</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">أعد التشغيل واضغط مفتاح قائمة الإقلاع (<code>F12</code> أو <code>F2</code> أو <code>Esc</code>)، أقلع من الفلاشة، ثم افتح أيقونة <strong>Install Hisn OS</strong> على سطح المكتب.</span>
+                    <span class="en">Reboot into your Boot Menu (<code>F12</code> / <code>F2</code> / <code>Esc</code>), boot from USB, and launch <strong>Install Hisn OS</strong> on the desktop.</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="side-specs">
+              <h4>
+                <span class="ar">متطلبات التثبيت الموصى بها</span>
+                <span class="en">Recommended requirements</span>
+              </h4>
+              <div class="spec-row">
+                <span class="ar">الأداة الموصى بها</span><span class="en">Tools</span>
+                <span>Rufus / BalenaEtcher</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">حجم الفلاشة</span><span class="en">USB Capacity</span>
+                <span>8 GB+</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">نوع الإقلاع</span><span class="en">Boot Mode</span>
+                <span>BIOS &amp; UEFI</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">المعمارية</span><span class="en">Architecture</span>
+                <span>x86_64 (amd64)</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Tab Panel 2: No USB (UNetbootin) -->
+        <div class="tab-panel" role="tabpanel" id="panel-nousb" aria-labelledby="tab-nousb">
+          <div class="panel-grid">
+            <ol class="step-list">
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">تنزيل برنامج UNetbootin</span>
+                    <span class="en">Download UNetbootin</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">احصل على أداة <strong>UNetbootin</strong> المجانية على جهازك الذي يعمل بنظام ويندوز.</span>
+                    <span class="en">Download and open the free <strong>UNetbootin</strong> utility on your Windows computer.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">اختيار ملف الـ ISO</span>
+                    <span class="en">Select Diskimage (ISO)</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">اختر خيار <code>Diskimage</code> بصيغة ISO، ثم حدد ملف <code>Hisn-OS-amd64.iso</code> الذي قمت بتحميله.</span>
+                    <span class="en">Choose the <code>Diskimage</code> ISO option and browse to your downloaded <code>Hisn-OS-amd64.iso</code>.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">التحديد على القرص الصلب</span>
+                    <span class="en">Set Type to Hard Disk</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">من الأسفل غيّر <code>Type</code> إلى <strong>Hard Disk</strong>، وحدد القرص (مثل <code>C:\</code>)، ثم اضغط <strong>OK</strong>.</span>
+                    <span class="en">Change <code>Type</code> to <strong>Hard Disk</strong>, select your drive (e.g. <code>C:\</code>), and click <strong>OK</strong>.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">إعادة التشغيل والإقلاع</span>
+                    <span class="en">Reboot into UNetbootin</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">أعد تشغيل الجهاز واختر <strong>UNetbootin</strong> من قائمة الإقلاع، ثم افتح <strong>Install Hisn OS</strong> على سطح المكتب.</span>
+                    <span class="en">Reboot, select <strong>UNetbootin</strong> from the boot menu, and launch <strong>Install Hisn OS</strong>.</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="side-specs">
+              <h4>
+                <span class="ar">ملخص الإعداد السريع</span>
+                <span class="en">Quick summary</span>
+              </h4>
+              <div class="spec-row">
+                <span class="ar">الأداة</span><span class="en">Utility</span>
+                <span>UNetbootin</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">فلاشة مطلوبة؟</span><span class="en">USB Needed?</span>
+                <span>No</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">نظام الهدف</span><span class="en">Mode</span>
+                <span>Hard Disk / Dual Boot</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">مثبّت النظام</span><span class="en">Installer</span>
+                <span>Calamares</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Safety Warning Alert -->
+          <div class="alert-box" role="alert">
+            <div class="alert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div>
+              <h4>
+                <span class="ar">تنبيه مهم: حماية ملفات ويندوز عند التثبيت الجانبي</span>
+                <span class="en">Safety Warning: Protecting Your Windows Files</span>
+              </h4>
+              <p>
+                <span class="ar">عند تثبيت Hisn OS بجانب نظام ويندوز (Dual Boot)، احرص على أخذ نسخة احتياطية من ملفاتك المهمة أولاً. داخل مثبّت <strong>Calamares</strong> اختر <strong>«التثبيت بجانب النظام الحالي / Install alongside»</strong> أو خصّص المساحة الفارغة يدوياً. <strong>تجنّب اختيار «مسح القرص بالكامل / Erase disk»</strong> حتى لا يتم حذف نظام ويندوز أو بياناتك الشخصية.</span>
+                <span class="en">When installing Hisn OS alongside Windows (Dual Boot), back up important files first. Inside <strong>Calamares</strong>, always choose <strong>“Install alongside”</strong> (or select unallocated space manually). <strong>Do NOT select “Erase disk”</strong> if you want to keep Windows and your personal files intact.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel 3: Virtual Machine -->
+        <div class="tab-panel" role="tabpanel" id="panel-vm" aria-labelledby="tab-vm">
+          <div class="panel-grid">
+            <ol class="step-list">
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">إنشاء جهاز افتراضي جديد</span>
+                    <span class="en">Create a new virtual machine</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">افتح <strong>VirtualBox</strong> أو <strong>VMware Workstation</strong>، ثم اختر نوع النظام <code>Linux</code> والإصدار <code>Ubuntu (64-bit)</code>.</span>
+                    <span class="en">Open <strong>VirtualBox</strong> or <strong>VMware</strong> and create a new VM set to <code>Linux</code> → <code>Ubuntu (64-bit)</code>.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">تخصيص الذاكرة والمعالج</span>
+                    <span class="en">Allocate RAM &amp; CPU cores</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">يُنصح بمنح الجهاز الافتراضي <code>4 GB</code> رام أو أكثر، ونواتين معالج (<code>2 CPUs</code>)، وقرص افتراضي بحجم <code>25 GB+</code>.</span>
+                    <span class="en">Assign at least <code>4 GB</code> RAM, <code>2 CPU</code> cores, and a <code>25 GB+</code> virtual disk for a smooth KDE Plasma experience.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">إرفاق ملف الـ ISO والتشغيل</span>
+                    <span class="en">Mount the ISO and boot</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">من إعدادات التخزين (Storage / CD-DVD)، اربط ملف <code>Hisn-OS-amd64.iso</code> ثم شغّل الجهاز الافتراضي مباشرة.</span>
+                    <span class="en">Attach <code>Hisn-OS-amd64.iso</code> under Storage / Optical Drive settings and power on the virtual machine.</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">
+                    <span class="ar">التجربة الحية أو التثبيت</span>
+                    <span class="en">Try live or run the installer</span>
+                  </div>
+                  <div class="step-desc">
+                    <span class="ar">يتضمن النظام إضافات VirtualBox مدمجة لدعم دقة الشاشة الكاملة، ويمكنك التجربة مباشرة أو تثبيته عبر <strong>Install Hisn OS</strong>.</span>
+                    <span class="en">Guest additions are built right in for full-screen resolution. Explore live or run <strong>Install Hisn OS</strong> to persist changes.</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="side-specs">
+              <h4>
+                <span class="ar">الإعدادات المقترحة للمحاكي</span>
+                <span class="en">Suggested VM profile</span>
+              </h4>
+              <div class="spec-row">
+                <span class="ar">النظام الضيف</span><span class="en">Guest Type</span>
+                <span>Ubuntu (64-bit)</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">الذاكرة (RAM)</span><span class="en">Memory</span>
+                <span>4096 MB+</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">المعالج</span><span class="en">Processors</span>
+                <span>2+ Cores</span>
+              </div>
+              <div class="spec-row">
+                <span class="ar">سعة القرص</span><span class="en">Disk Size</span>
+                <span>25 GB+</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Download Callout -->
+    <section class="section" style="padding-top: 16px;">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h3>
+              <span class="ar">جاهز لتجربة Hisn OS 1.0؟</span>
+              <span class="en">Ready to try Hisn OS 1.0?</span>
+            </h3>
+            <p>
+              <span class="ar">حمّل النسخة الرسمية المباشرة من GitHub Releases، أو تابع التطورات وسجل التحديثات عبر المستودع.</span>
+              <span class="en">Grab the official 64-bit ISO directly from GitHub Releases, or follow releases and source code on GitHub.</span>
+            </p>
+          </div>
+          <a class="btn-primary" href="https://github.com/pauk0x/hisn-os/releases/latest/download/Hisn-OS-amd64.iso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Hisn OS 1.0 ISO</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Minimal Footer -->
   <footer>
-    <div class="container">
-      <p>
-        <span class="ar">© 2026 مشروع Hisn OS — مفتوح المصدر ومبني على Ubuntu 24.04 &amp; KDE Plasma</span>
-        <span class="en">© 2026 Hisn OS Project — Open Source, built on Ubuntu 24.04 &amp; KDE Plasma</span>
-      </p>
-      <p style="margin-top: 8px;">
-        <a href="https://github.com/pauk0x/hisn-os" target="_blank" rel="noopener">GitHub</a> •
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/hisn-logo-3d.png" alt="Hisn OS" />
+        <span>
+          <span class="ar">© 2026 Hisn OS — مفتوح المصدر ومبني على Ubuntu 24.04 LTS</span>
+          <span class="en">© 2026 Hisn OS — Open Source, built on Ubuntu 24.04 LTS</span>
+        </span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/pauk0x/hisn-os" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/pauk0x/hisn-os/releases/latest" target="_blank" rel="noopener">
-          <span class="ar">الإصدارات (Releases)</span>
-          <span class="en">Releases</span>
-        </a> •
-        <a href="https://github.com/pauk0x/hisn-os/issues" target="_blank" rel="noopener">
-          <span class="ar">الدعم والإبلاغ عن الأخطاء</span>
-          <span class="en">Issues &amp; Support</span>
+          <span class="ar">سجل التحديثات</span>
+          <span class="en">Changelog &amp; Releases</span>
         </a>
-      </p>
+        <a href="https://github.com/pauk0x/hisn-os/issues" target="_blank" rel="noopener">
+          <span class="ar">الدعم والمشاكل</span>
+          <span class="en">Issues</span>
+        </a>
+        <a href="https://github.com/pauk0x/hisn-os/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </nav>
     </div>
   </footer>
 
   <script>
     (function () {
       var html = document.documentElement;
-      var btn = document.getElementById("langToggle");
+      var langToggle = document.getElementById("langToggle");
+      var langLabel = document.getElementById("langLabel");
 
-      function setLang(lang) {
-        if (lang === "en") {
-          html.lang = "en";
-          html.dir = "ltr";
-          btn.textContent = "العربية";
-          document.title = "Hisn OS 1.0 — Fast & Modern Operating System";
-        } else {
-          html.lang = "ar";
-          html.dir = "rtl";
-          btn.textContent = "English";
-          document.title = "Hisn OS 1.0 — نظام التشغيل السريع والمتكامل";
-        }
-        try { localStorage.setItem("hisn_lang", lang); } catch (e) {}
+      // Language Switcher (AR / EN with RTL / LTR)
+      function applyLang(lang) {
+        var isEn = lang === "en";
+        html.lang = isEn ? "en" : "ar";
+        html.dir = isEn ? "ltr" : "rtl";
+        langLabel.textContent = isEn ? "AR" : "EN";
+        document.title = isEn
+          ? "Hisn OS 1.0 — Fast, Modern Desktop OS"
+          : "Hisn OS 1.0 — نظام تشغيل عصري وسريع";
+        try {
+          localStorage.setItem("hisn_lang", isEn ? "en" : "ar");
+        } catch (e) {}
       }
 
-      btn.addEventListener("click", function () {
-        setLang(html.lang === "ar" ? "en" : "ar");
+      var savedLang = "ar";
+      try {
+        savedLang = localStorage.getItem("hisn_lang") || "ar";
+      } catch (e) {}
+      applyLang(savedLang);
+
+      langToggle.addEventListener("click", function () {
+        applyLang(html.lang === "ar" ? "en" : "ar");
       });
 
-      var saved = null;
-      try { saved = localStorage.getItem("hisn_lang"); } catch (e) {}
-      if (saved === "en" || saved === "ar") {
-        setLang(saved);
+      // Interactive Desktop Mockup Switcher
+      var winTitle = document.getElementById("mockWinTitle");
+      var titles = {
+        terminal: "hisn@desktop: ~",
+        discover: "Discover — Flathub Software Center",
+        installer: "Install Hisn OS 1.0 — Calamares"
+      };
+
+      function switchMockWindow(target) {
+        if (!titles[target]) return;
+        winTitle.textContent = titles[target];
+
+        document.querySelectorAll("[data-mock-panel]").forEach(function (panel) {
+          panel.classList.toggle("active", panel.getAttribute("data-mock-panel") === target);
+        });
+        document.querySelectorAll("[data-mock-target]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-mock-target") === target);
+        });
       }
+
+      document.querySelectorAll("[data-mock-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchMockWindow(btn.getAttribute("data-mock-target"));
+        });
+      });
+
+      // Live subtle clock in desktop top bar
+      var clockEl = document.getElementById("desktopClock");
+      function updateClock() {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        clockEl.textContent = hh + ":" + mm;
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // Accessible Tabbed Installation Guide
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn[role='tab']"));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel[role='tabpanel']"));
+
+      function activateTab(tab) {
+        var targetId = tab.getAttribute("aria-controls");
+        tabButtons.forEach(function (btn) {
+          var selected = btn === tab;
+          btn.setAttribute("aria-selected", selected ? "true" : "false");
+          btn.tabIndex = selected ? 0 : -1;
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === targetId);
+        });
+      }
+
+      tabButtons.forEach(function (btn, index) {
+        btn.tabIndex = btn.getAttribute("aria-selected") === "true" ? 0 : -1;
+        btn.addEventListener("click", function () {
+          activateTab(btn);
+        });
+        btn.addEventListener("keydown", function (e) {
+          var nextIndex = null;
+          if (e.key === "ArrowRight") nextIndex = (index + (html.dir === "rtl" ? -1 : 1) + tabButtons.length) % tabButtons.length;
+          if (e.key === "ArrowLeft") nextIndex = (index + (html.dir === "rtl" ? 1 : -1) + tabButtons.length) % tabButtons.length;
+          if (e.key === "Home") nextIndex = 0;
+          if (e.key === "End") nextIndex = tabButtons.length - 1;
+          if (nextIndex !== null) {
+            e.preventDefault();
+            tabButtons[nextIndex].focus();
+            activateTab(tabButtons[nextIndex]);
+          }
+        });
+      });
+
+      // Copy APT Repo One-Liner
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        var labelEl = btn.querySelector("span");
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (!target) return;
+          var text = target.textContent.trim();
+          var done = function () {
+            btn.classList.add("copied");
+            if (labelEl) labelEl.textContent = "Copied";
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              if (labelEl) labelEl.textContent = "Copy";
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
     })();
   </script>
 </body>
