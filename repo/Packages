@@ -4,10 +4,10 @@ Architecture: all
 Maintainer: Hisn OS Team <hisn-os@users.noreply.github.com>
 Depends: network-manager, ca-certificates
 Filename: ./hisn-os-branding_1.0.0_all.deb
-Size: 206468
-MD5sum: 7550eb783829a973e166c92a5dd03860
-SHA1: 5ea1c6230e5c5c6304af92f1a55354f708946c12
-SHA256: 3304128a51679ba9a2d768f5a7fc09bdf2263757c548d35a9c7611d945944706
+Size: 206476
+MD5sum: 74248ca61e5b64e479bdfb4503b74d77
+SHA1: dca9ec56da4389955d4d9e713d253d8919754db0
+SHA256: f53427c53f2865e8ffabc4f7b6a1aee3f9daec5b36076c38487c316de9b8f3f5
 Section: misc
 Priority: optional
 Homepage: https://pauk0x.github.io/hisn-os/
