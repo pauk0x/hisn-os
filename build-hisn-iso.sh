@@ -380,8 +380,8 @@ rm -f "$ROOTFS/usr/bin/qemu-x86_64-static"
 # 6. Build compressed filesystem and GRUB bootloader
 cleanup
 trap - EXIT
-rm -rf "$ROOTFS/var/cache/apt/archives"/* "$ROOTFS/tmp"/*
-mksquashfs "$ROOTFS" "$ISODIR/casper/filesystem.squashfs" -noappend >/dev/null
+rm -rf "$ROOTFS/usr/share/doc"/* "$ROOTFS/usr/share/man"/* "$ROOTFS/var/lib/apt/lists"/* "$ROOTFS/var/cache/apt/archives"/* "$ROOTFS/tmp"/*
+mksquashfs "$ROOTFS" "$ISODIR/casper/filesystem.squashfs" -comp xz -b 1M -noappend
 printf '%s' "$(du -sx --block-size=1 "$ROOTFS" | cut -f1)" > "$ISODIR/casper/filesystem.size"
 
 KERNEL="$(find "$ROOTFS/boot" -maxdepth 1 -name 'vmlinuz-*' | sort -V | tail -1)"
