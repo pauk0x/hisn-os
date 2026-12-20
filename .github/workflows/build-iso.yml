@@ -4,6 +4,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag to publish the ISO under'
+        required: false
+        default: 'v1.0'
 
 permissions:
   contents: write
@@ -12,18 +17,43 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y xorriso debootstrap qemu-user-static squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            xorriso debootstrap qemu-user-static squashfs-tools \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools dpkg-dev
+
       - name: Build ISO
-        run: chmod +x build-hisn-iso.sh && sudo ./build-hisn-iso.sh
+        run: |
+          chmod +x build-hisn-iso.sh packaging/hisn-os-branding/build.sh packaging/hisn-os-branding/DEBIAN/postinst
+          sudo ./build-hisn-iso.sh
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: hisn-os-amd64
           path: Hisn-OS-amd64.iso
-      - name: Publish release asset
-        if: startsWith(github.ref, 'refs/tags/')
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          elif [[ -n "${{ github.event.inputs.release_tag }}" ]]; then
+            echo "tag=${{ github.event.inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v1.0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish ISO to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Hisn OS ${{ steps.meta.outputs.tag }}
+          make_latest: true
           files: Hisn-OS-amd64.iso
+          generate_release_notes: true

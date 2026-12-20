@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hisn OS"
+            }
+        ],
+        "Id": "HisnOS",
+        "License": "MIT",
+        "Name": "Hisn OS"
+    }
+}

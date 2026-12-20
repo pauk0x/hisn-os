@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+set -e
+
+# 1. Enable NetworkManager management for all devices (managed=true, unmanaged-devices=none)
+mkdir -p /etc/NetworkManager/conf.d
+
+if [ -f /etc/NetworkManager/NetworkManager.conf ]; then
+  if grep -q '^\[ifupdown\]' /etc/NetworkManager/NetworkManager.conf; then
+    sed -i '/^\[ifupdown\]/,/^\[/{s/^managed=.*/managed=true/}' /etc/NetworkManager/NetworkManager.conf
+    if ! sed -n '/^\[ifupdown\]/,/^\[/p' /etc/NetworkManager/NetworkManager.conf | grep -q '^managed='; then
+      sed -i '/^\[ifupdown\]/a managed=true' /etc/NetworkManager/NetworkManager.conf
+    fi
+  else
+    printf '\n[ifupdown]\nmanaged=true\n' >> /etc/NetworkManager/NetworkManager.conf
+  fi
+else
+  cat > /etc/NetworkManager/NetworkManager.conf <<'EOF'
+[main]
+plugins=ifupdown,keyfile
+
+[ifupdown]
+managed=true
+
+[keyfile]
+unmanaged-devices=none
+EOF
+fi
+
+cat > /etc/NetworkManager/conf.d/99-hisn-managed.conf <<'EOF'
+[ifupdown]
+managed=true
+
+[keyfile]
+unmanaged-devices=none
+EOF
+
+# Remove restrictive globally-managed-devices stub if present
+if [ -f /etc/NetworkManager/conf.d/10-globally-managed-devices.conf ]; then
+  cat > /etc/NetworkManager/conf.d/10-globally-managed-devices.conf <<'EOF'
+[keyfile]
+unmanaged-devices=none
+EOF
+fi
+
+# Enable and start networking services when systemd is active
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable NetworkManager systemd-resolved >/dev/null 2>&1 || true
+  if [ -d /run/systemd/system ]; then
+    systemctl restart systemd-resolved >/dev/null 2>&1 || true
+    systemctl restart NetworkManager >/dev/null 2>&1 || true
+  fi
+fi
+
+# 2. Ensure Brave browser desktop shortcut runs smoothly (--no-sandbox for VM/live compatibility)
+patch_brave_desktop() {
+  local desktop_file="$1"
+  [ -f "$desktop_file" ] || return 0
+  if ! grep -q -- '--no-sandbox' "$desktop_file"; then
+    sed -i 's|^Exec=/usr/bin/brave-browser-stable|Exec=/usr/bin/brave-browser-stable --no-sandbox|g' "$desktop_file"
+    sed -i 's|^Exec=/usr/bin/brave-browser|Exec=/usr/bin/brave-browser --no-sandbox|g' "$desktop_file"
+  fi
+}
+
+patch_brave_desktop /usr/share/applications/brave-browser.desktop
+patch_brave_desktop /home/hisn/Desktop/brave-browser.desktop
+
+# Ensure Brave is set as the default browser when installed
+if [ -x /usr/bin/brave-browser-stable ]; then
+  update-alternatives --set x-www-browser /usr/bin/brave-browser-stable >/dev/null 2>&1 || true
+  update-alternatives --set gnome-www-browser /usr/bin/brave-browser-stable >/dev/null 2>&1 || true
+elif [ -x /usr/bin/brave-browser ]; then
+  update-alternatives --set x-www-browser /usr/bin/brave-browser >/dev/null 2>&1 || true
+  update-alternatives --set gnome-www-browser /usr/bin/brave-browser >/dev/null 2>&1 || true
+fi
+
+# 3. Ensure system identity symlinks and icon cache are up to date
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+exit 0

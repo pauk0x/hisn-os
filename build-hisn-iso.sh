@@ -10,7 +10,7 @@ SUITE="${HISN_SUITE:-noble}"
 export DEBIAN_FRONTEND=noninteractive
 
 require() { command -v "$1" >/dev/null || { echo "Missing dependency: $1" >&2; exit 1; }; }
-for tool in debootstrap qemu-x86_64-static mksquashfs grub-mkrescue xorriso; do require "$tool"; done
+for tool in debootstrap qemu-x86_64-static mksquashfs grub-mkrescue xorriso dpkg-deb; do require "$tool"; done
 
 REUSE_ROOTFS="${HISN_REUSE_ROOTFS:-0}"
 if [[ "$REUSE_ROOTFS" == "1" && -x "$ROOTFS/usr/bin/apt-get" ]]; then
@@ -52,7 +52,8 @@ chroot "$ROOTFS" apt-get update
 chroot "$ROOTFS" apt-get install -y \
   linux-image-generic initramfs-tools casper systemd-sysv sudo \
   kubuntu-desktop virtualbox-guest-x11 virtualbox-guest-utils \
-  mesa-utils vulkan-tools curl gnupg ca-certificates python3-pil \
+  mesa-utils vulkan-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
+  calamares curl gnupg ca-certificates python3-pil \
   flatpak plasma-discover-backend-flatpak
 
 # Install Brave Browser from the official Brave APT repository
@@ -63,6 +64,14 @@ deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://br
 EOF
 chroot "$ROOTFS" apt-get update
 chroot "$ROOTFS" apt-get install -y brave-browser
+
+# Ensure Brave runs reliably in both virtual machines and real hardware
+if [[ -f "$ROOTFS/usr/share/applications/brave-browser.desktop" ]]; then
+  if ! grep -q -- '--no-sandbox' "$ROOTFS/usr/share/applications/brave-browser.desktop"; then
+    sed -i 's|^Exec=/usr/bin/brave-browser-stable|Exec=/usr/bin/brave-browser-stable --no-sandbox|g' "$ROOTFS/usr/share/applications/brave-browser.desktop"
+    sed -i 's|^Exec=/usr/bin/brave-browser|Exec=/usr/bin/brave-browser --no-sandbox|g' "$ROOTFS/usr/share/applications/brave-browser.desktop"
+  fi
+fi
 
 # Set Brave as the default system web browser
 if chroot "$ROOTFS" test -x /usr/bin/brave-browser-stable; then
@@ -75,6 +84,14 @@ fi
 
 # Configure Flathub repository so Discover works with the full library
 chroot "$ROOTFS" flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+
+# Build and install official hisn-os-branding .deb package (identity, repo, NetworkManager tuning)
+DEB_OUT_DIR="${WORK}/deb"
+mkdir -p "$DEB_OUT_DIR"
+bash "$ROOT/packaging/hisn-os-branding/build.sh" "$DEB_OUT_DIR"
+cp "$DEB_OUT_DIR"/hisn-os-branding_*.deb "$ROOTFS/tmp/"
+chroot "$ROOTFS" dpkg -i --force-overwrite /tmp/hisn-os-branding_*.deb || chroot "$ROOTFS" apt-get install -f -y
+rm -f "$ROOTFS/tmp"/hisn-os-branding_*.deb
 
 # 3. Generate Hisn OS logo icon and 1920x1080 wallpaper from assets/hisn-logo-3d.png
 install -d \
@@ -318,6 +335,40 @@ x-scheme-handler/unknown=brave-browser.desktop
 EOF
 done
 
+# Desktop shortcuts for live user hisn (Installer + Brave with --no-sandbox)
+mkdir -p "$ROOTFS/home/hisn/Desktop"
+
+cat > "$ROOTFS/home/hisn/Desktop/install-hisn.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install Hisn OS
+Name[ar]=تثبيت نظام حصن (Hisn OS)
+Comment=Install Hisn OS permanently to your computer
+Comment[ar]=تثبيت نظام Hisn OS بشكل دائم على جهازك
+Exec=pkexec calamares
+Icon=hisn-os
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+EOF
+chmod 0755 "$ROOTFS/home/hisn/Desktop/install-hisn.desktop"
+
+cat > "$ROOTFS/home/hisn/Desktop/brave-browser.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Brave Web Browser
+Comment=Access the Internet with Brave
+Exec=/usr/bin/brave-browser-stable --no-sandbox %U
+Icon=brave-browser
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml_xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+EOF
+chmod 0755 "$ROOTFS/home/hisn/Desktop/brave-browser.desktop"
+
 chroot "$ROOTFS" chown -R hisn:hisn /home/hisn
 
 # Enable NetworkManager, systemd-resolved, and SDDM
@@ -358,6 +409,6 @@ menuentry "Hisn OS (Safe Graphics)" {
 }
 EOF
 
-grub-mkrescue -o "$OUT" "$ISODIR" >/dev/null
-printf 'Created bootable ISO: %s\n' "$OUT"
+grub-mkrescue -V "HISN_OS" -o "$OUT" "$ISODIR" >/dev/null
+printf 'Created dual-boot (BIOS + UEFI) ISO: %s\n' "$OUT"
 file "$OUT"
