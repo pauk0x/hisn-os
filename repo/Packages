@@ -1,0 +1,19 @@
+Package: hisn-os-branding
+Version: 1.0.0
+Architecture: all
+Maintainer: Hisn OS Team <hisn-os@users.noreply.github.com>
+Depends: network-manager, ca-certificates
+Filename: ./hisn-os-branding_1.0.0_all.deb
+Size: 206468
+MD5sum: 7550eb783829a973e166c92a5dd03860
+SHA1: 5ea1c6230e5c5c6304af92f1a55354f708946c12
+SHA256: 3304128a51679ba9a2d768f5a7fc09bdf2263757c548d35a9c7611d945944706
+Section: misc
+Priority: optional
+Homepage: https://pauk0x.github.io/hisn-os/
+Description: Hisn OS official branding, identity, wallpaper, and APT repository configuration
+ This package provides the official Hisn OS desktop wallpaper, logo assets,
+ system identity files (/etc/os-release, /etc/lsb-release, /etc/issue,
+ /etc/xdg/kcm-about-distrorc), APT update repository configuration, and
+ post-installation network and browser tuning.
+
