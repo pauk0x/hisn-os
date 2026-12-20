@@ -40,7 +40,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# 2. Configure Ubuntu repositories and install full kernel, casper, KDE Plasma (kubuntu-desktop && chroot "$ROOTFS" apt-get purge -y libreoffice* thunderbird* elisa* kpat* kmahjongg* kmines* ksudoku* && chroot "$ROOTFS" apt-get autoremove -y), and standard drivers
+# 2. Configure Ubuntu repositories and install full kernel, casper, KDE Plasma (kubuntu-desktop), and standard drivers
 cp /etc/resolv.conf "$ROOTFS/etc/resolv.conf"
 cat > "$ROOTFS/etc/apt/sources.list" <<EOF
 deb $MIRROR $SUITE main universe restricted multiverse
@@ -51,7 +51,7 @@ EOF
 chroot "$ROOTFS" apt-get update
 chroot "$ROOTFS" apt-get install -y \
   linux-image-generic initramfs-tools casper systemd-sysv sudo \
-  kubuntu-desktop && chroot "$ROOTFS" apt-get purge -y libreoffice* thunderbird* elisa* kpat* kmahjongg* kmines* ksudoku* && chroot "$ROOTFS" apt-get autoremove -y virtualbox-guest-x11 virtualbox-guest-utils \
+  kubuntu-desktop virtualbox-guest-x11 virtualbox-guest-utils \
   mesa-utils vulkan-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
   calamares curl gnupg ca-certificates python3-pil \
   flatpak plasma-discover-backend-flatpak
@@ -374,7 +374,7 @@ chroot "$ROOTFS" chown -R hisn:hisn /home/hisn
 # Enable NetworkManager, systemd-resolved, and SDDM
 chroot "$ROOTFS" systemctl enable sddm NetworkManager systemd-resolved || true
 
-chroot "$ROOTFS" apt-get clean
+chroot "$ROOTFS" apt-get purge -y libreoffice* thunderbird* elisa* kpat* kmahjongg* kmines* ksudoku* || true; chroot "$ROOTFS" apt-get autoremove -y; chroot "$ROOTFS" apt-get clean
 rm -f "$ROOTFS/usr/bin/qemu-x86_64-static"
 
 # 6. Build compressed filesystem and GRUB bootloader
